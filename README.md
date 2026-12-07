@@ -6,9 +6,9 @@
 
 **把你的 iPhone 变成跨品牌电摩硬件遥测、低延迟无线投屏与骑行复盘中枢**
 
-[![Platform](https://img.shields.io/badge/iOS-16.0%2B-0EA5E9?style=flat-square&logo=apple)](https://github.com/lj73939511-blip/ERideKitDashBoard/releases)
+[![Platform](https://img.shields.io/badge/iOS-16.0%2B-0EA5E9?style=flat-square&logo=apple)](https://github.com/YuTong-dev/ERideKitDashBoard/releases)
 [![Swift](https://img.shields.io/badge/Swift-5.9-F97316?style=flat-square&logo=swift)](Packages/ERideKit/Package.swift)
-[![Release](https://img.shields.io/badge/IPA-Latest%20Release-10B981?style=flat-square&logo=github)](https://github.com/lj73939511-blip/ERideKitDashBoard/releases/latest)
+[![Release](https://img.shields.io/badge/IPA-Latest%20Release-10B981?style=flat-square&logo=github)](https://github.com/YuTong-dev/ERideKitDashBoard/releases/latest)
 [![License](https://img.shields.io/badge/License-GPL--3.0--or--later-A855F7?style=flat-square)](LICENSE)
 
 [核心特性](#核心特性) · [硬件支持与实测边界](#硬件支持与实测边界) · [AI 定制适配](#用-ai-定制适配你的硬件) · [下载与安装](#下载与安装) · [安全与隐私](#安全与隐私原则) · [开发架构](#开发架构与校验) · [路线图](#路线图) · [致谢与协议](#致谢与开源协议)
@@ -127,7 +127,7 @@ ERideDash 内置 **11 个完全隔离的硬件插件模块**（`Plugin*`），�
 
 ### 方式一：直接下载 IPA 安装（推荐）
 
-前往 **[GitHub Releases](https://github.com/lj73939511-blip/ERideKitDashBoard/releases/latest)** 下载最新版本的未签名 `.ipa` 安装包（要求 **iOS 16.0 及以上**）：
+前往 **[GitHub Releases](https://github.com/YuTong-dev/ERideKitDashBoard/releases/latest)** 下载最新版本的未签名 `.ipa` 安装包（要求 **iOS 16.0 及以上**）：
 
 - **巨魔商店（TrollStore）用户**：直接导入 `.ipa` 即可永久安装使用。
 - **普通未越狱 iPhone 用户**：可使用 **AltStore**、**SideStore**、**Sideloadly** 或 **爱思助手** 等工具，使用自己的普通 Apple ID 免费自签名安装到手机。
@@ -141,7 +141,7 @@ ERideDash 内置 **11 个完全隔离的硬件插件模块**（`Plugin*`），�
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/lj73939511-blip/ERideKitDashBoard.git
+git clone https://github.com/YuTong-dev/ERideKitDashBoard.git
 cd ERideKitDashBoard
 
 # 2. 创建本地签名配置文件（已加入 .gitignore，不会提交个人 Team ID）

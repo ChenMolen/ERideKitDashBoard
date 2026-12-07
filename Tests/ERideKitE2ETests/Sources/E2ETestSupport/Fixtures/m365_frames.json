@@ -1,0 +1,43 @@
+{
+  "source": "Clean-room M365-BLE-PROTOCOL (55 AA / 5A A5 unencrypted read-only)",
+  "validFrames": {
+    "classic55AA_escB0": {
+      "hex": "55AA222301B000000000010002005200B45F000000000000000068010000D8E901000000000076FB",
+      "expectedSpeedKmh": 24.5,
+      "expectedBatteryPercent": 82.0,
+      "expectedControllerTempC": 36.0,
+      "expectedGear": 2,
+      "expectedOdometerMeters": 125400,
+      "expectedMainPowerOn": true
+    },
+    "classic55AA_bms34_voltage": {
+      "hex": "55AA04250134181079FF",
+      "expectedBatteryVoltageVolts": 41.2
+    },
+    "classic55AA_bms33_current": {
+      "hex": "55AA04250133E204BCFE",
+      "expectedLineCurrentAmps": 12.5
+    },
+    "extended5AA5_bms32_percent": {
+      "hex": "5AA502253E0132520015FF",
+      "expectedBatteryPercent": 82.0
+    },
+    "extended5AA5_esc26_speed": {
+      "hex": "5AA502213E0126B45F64FE",
+      "expectedSpeedKmh": 24.5
+    }
+  },
+  "readOnlyCommands": {
+    "escMotorInfo_0xB0": "55AA032001B0200BFF",
+    "escSpeed_0x26": "55AA0320012602B3FF",
+    "bmsPercent_0x32": "55AA0322013202A5FF",
+    "bmsVoltage_0x34": "55AA0322013402A3FF"
+  },
+  "invalidAndRejected": {
+    "badChecksumHex": "55AA222301B000000000010002005200B45F000000000000000068010000D8E90100000000007604",
+    "truncatedHex": "55AA042001",
+    "forbiddenWrite0x03Hex": "55AA0320037A015EFF",
+    "forbiddenMiAuth0x5CHex": "55AA03205C000080FF",
+    "ninebotEnc2ManufacturerHex": "4E4201020304"
+  }
+}

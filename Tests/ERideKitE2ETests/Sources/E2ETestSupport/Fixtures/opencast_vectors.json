@@ -1,0 +1,26 @@
+{
+  "source": "IETF RFC 6455 WebSocket + HTTP multipart/x-mixed-replace vectors",
+  "defaultPort": 8848,
+  "previewServerPort": 8080,
+  "websocketKeyPairs": [
+    {
+      "key": "dGhlIHNhbXBsZSBub25jZQ==",
+      "expectedAccept": "s3pPLMBiTxaQ9kYGzzhZRbK+xOo="
+    },
+    {
+      "key": "AQIDBAUGBwgJCgsMDQ4PEA==",
+      "expectedAccept": "C/0nmHhBztSRGR1CwL6Tf4ZjwpY="
+    }
+  ],
+  "sampleJPEGBytesHex": "FFD8FFE00010FFD9",
+  "serverBinaryFrameHex": "8208FFD8FFE00010FFD9",
+  "serverPongFrameHex": "8A024F4B",
+  "serverCloseFrameHex": "880203E8",
+  "validWSUpgradeRequest": "GET /ws HTTP/1.1\r\nHost: 127.0.0.1:8848\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+  "validMJPEGRequest": "GET /stream HTTP/1.1\r\nHost: 127.0.0.1:8848\r\n\r\n",
+  "invalidRequests": {
+    "missingWebSocketKey": "GET /ws HTTP/1.1\r\nHost: 127.0.0.1:8848\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Version: 13\r\n\r\n",
+    "nonGetMethod": "POST /ws HTTP/1.1\r\nHost: 127.0.0.1:8848\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+    "malformedHeader": "BADREQUESTLINE\r\n\r\n"
+  }
+}

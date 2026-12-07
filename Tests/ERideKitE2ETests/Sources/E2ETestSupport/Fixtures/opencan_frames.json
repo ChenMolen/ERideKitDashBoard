@@ -1,0 +1,34 @@
+{
+  "source": "Clean-room Lawicel SLCAN & SavvyCAN GVRET binary (standardLEV 0x100-0x104)",
+  "slcan": {
+    "ignition100": "t100401030000\r",
+    "speed101": "t10169409D0070001\r",
+    "battery102": "t10258A027D0052\r",
+    "extendedSample": "T18FF1001411223344\r",
+    "expectedSpeedKmh": 24.52,
+    "expectedMotorRPM": 2000,
+    "expectedRangeKm": 25.6,
+    "expectedBatteryVoltageVolts": 65.0,
+    "expectedLineCurrentAmps": 12.5,
+    "expectedBatteryPercent": 82.0,
+    "expectedGear": 3
+  },
+  "gvret": {
+    "timestampedIgnition100Hex": "F100E803000000010000040103000000",
+    "timestampedSpeed101Hex": "F100E803000001010000069409D007000100",
+    "timestampedTemp103Hex": "F100E80300000301000008810108020400000000",
+    "timestampedTPMS104Hex": "F100E80300000401000006F00041FA004300",
+    "compactBattery102Hex": "F1000201000000058A027D0052",
+    "expectedFrontTireBar": 2.4,
+    "expectedRearTireBar": 2.5,
+    "expectedControllerTempC": 38.5,
+    "expectedMotorTempC": 52.0,
+    "expectedFaultFlags": 4
+  },
+  "invalidAndRejected": {
+    "invalidHexSLCAN": "t10Z101\r",
+    "invalidDLCSLCAN": "t1009112233445566778899\r",
+    "truncatedGVRETHex": "F100010203",
+    "forbiddenWriteSLCAN": "t20020102\r"
+  }
+}

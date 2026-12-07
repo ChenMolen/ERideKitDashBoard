@@ -1,0 +1,31 @@
+{
+  "source": "Clean-room FarDriver 0xAA 16-byte + CRC16 wire specification",
+  "telemetryFrames": {
+    "e2SpeedGearHex": "AA00250000000000B80B000000000EA3",
+    "e8VoltageCurrentHex": "AA01D002000064000000000000027034",
+    "eePhaseCurrentHex": "AA02000000000000640001900000331E",
+    "d6ControllerTempHex": "AA33000000000000000000002A0066FA",
+    "f4MotorTempSocHex": "AA353700005500000000000000000684",
+    "expectedMotorRPM": 600,
+    "expectedGear": 2,
+    "expectedBusVoltageVolts": 72.0,
+    "expectedLineCurrentAmps": 25.0,
+    "expectedControllerTempC": 42.0,
+    "expectedMotorTempC": 55.0,
+    "expectedBatteryPercent": 85.0
+  },
+  "autoParamFrames": {
+    "addr12PolePairsHex": "AA060000000014000000000000003490",
+    "addrA0ModelPrefixHex": "AA2100004E443732363830000000DA08",
+    "addrD0GeometryHex": "AA2F00000000460C006E881300002D70",
+    "expectedPolePairs": 20,
+    "expectedModelName": "ND72680",
+    "expectedGearRatio": 1.0
+  },
+  "keepaliveCommandHex": "AA13EC0701F1A25D",
+  "invalidAndRejected": {
+    "badCRC16Hex": "AA00250000000000B80B000000000E5C",
+    "truncated15BHex": "AA00250000000000B80B000000000E",
+    "forbiddenWriteCmdHex": "AA13100701F100FF"
+  }
+}

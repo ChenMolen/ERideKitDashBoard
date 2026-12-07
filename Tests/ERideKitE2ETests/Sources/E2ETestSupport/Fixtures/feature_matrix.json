@@ -1,0 +1,4037 @@
+{
+  "schema_version": 1,
+  "areas": {
+    "A1": "Build, Project Generation, Static Guard & License Compliance",
+    "A2": "Domain Contracts, Multi-Vehicle Profiles & Lossy Persistence",
+    "A3": "Hardened Storage, Scoped Keychain, Preferences & Log Redaction",
+    "A4": "BLE Radio Broker, Device Leases, Link Session & Local Network",
+    "A5": "Telemetry Hub, FieldArbiter Waterfall, BatteryResolver & Calibrators",
+    "A6": "5-State AutoRide, TripRecorder, CapabilityRouter & DisplayWake",
+    "A7": "Rendering (11 Themes x ScreenProfiles), Navigation & HTTP Preview Server",
+    "A8": "Physical Plugins (Lingbo, Ninebot Vehicle/Pairing, Ninebot Display) & App Shell",
+    "A9": "Phase 2A Host Generalization, .pullDriven Display & Dynamic Multi-Plugin UI Routing"
+  },
+  "features": {
+    "F1": {
+      "name": "SwiftPM Package Topology",
+      "area": "A1",
+      "channels": [
+        "A",
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A1_01_SwiftPMPackageTopology"
+      ],
+      "tier2": [
+        "E2E_T2_A1_05_GenerateProjectDriftAndTeamLeakCheck"
+      ],
+      "tier3": [
+        "E2E_T3_01_NinebotHead_LingboCtrl_5inDisplay_MixedPercentAndVoltage_AutoRide",
+        "E2E_T3_40_Phase2FullToolchain_ArchGuard_XcodeGen_ZeroTestableImport"
+      ],
+      "tier4": [
+        "E2E_T4_10_FullToolchainReleaseAndCleanRoomCompliancePipeline"
+      ]
+    },
+    "F2": {
+      "name": "Xcode Project Generator",
+      "area": "A1",
+      "channels": [
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A1_02_XcodeProjectGeneratorCheck"
+      ],
+      "tier2": [
+        "E2E_T2_A1_05_GenerateProjectDriftAndTeamLeakCheck"
+      ],
+      "tier3": [
+        "E2E_T3_40_Phase2FullToolchain_ArchGuard_XcodeGen_ZeroTestableImport"
+      ],
+      "tier4": [
+        "E2E_T4_10_FullToolchainReleaseAndCleanRoomCompliancePipeline"
+      ]
+    },
+    "F3": {
+      "name": "Static Arch Guard",
+      "area": "A1",
+      "channels": [
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A1_03_StaticArchGuardPass"
+      ],
+      "tier2": [
+        "E2E_T2_A1_01_ArchGuardCatchesVendorNameInKernel",
+        "E2E_T2_A1_02_ArchGuardCatchesDataSubscriptInPlugin",
+        "E2E_T2_A1_03_ArchGuardCatchesSendRawHexOutsideDebug"
+      ],
+      "tier3": [
+        "E2E_T3_40_Phase2FullToolchain_ArchGuard_XcodeGen_ZeroTestableImport"
+      ],
+      "tier4": [
+        "E2E_T4_10_FullToolchainReleaseAndCleanRoomCompliancePipeline"
+      ]
+    },
+    "F4": {
+      "name": "Clean-Room License & Hygiene",
+      "area": "A1",
+      "channels": [
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A1_04_LicenseAndAttributionCompliance"
+      ],
+      "tier2": [
+        "E2E_T2_A1_06_LegacyPathsAndLicenseCleanRoomBoundary"
+      ],
+      "tier3": [],
+      "tier4": [
+        "E2E_T4_10_FullToolchainReleaseAndCleanRoomCompliancePipeline"
+      ]
+    },
+    "F5": {
+      "name": "Legacy Cleanup",
+      "area": "A1",
+      "channels": [
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A1_05_LegacyCleanupVerified"
+      ],
+      "tier2": [
+        "E2E_T2_A1_06_LegacyPathsAndLicenseCleanRoomBoundary"
+      ],
+      "tier3": [],
+      "tier4": [
+        "E2E_T4_10_FullToolchainReleaseAndCleanRoomCompliancePipeline"
+      ]
+    },
+    "F6": {
+      "name": "ERideDomain Telemetry & Waterfall Contracts",
+      "area": "A2",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A2_01_TelemetryObservationAndUnifiedSnapshot",
+        "E2E_T1_A2_05_DomainPortsAndCapabilitiesContracts"
+      ],
+      "tier2": [
+        "E2E_T2_A2_02_RideSessionRecordUnknownEnumAndCorruptSample",
+        "E2E_T2_A2_04_CredentialLoadResultCorruptedVsNotConfigured",
+        "E2E_T2_A2_05_PowerEvidenceIneligibleTierNeverPromotes"
+      ],
+      "tier3": [
+        "E2E_T3_01_NinebotHead_LingboCtrl_5inDisplay_MixedPercentAndVoltage_AutoRide",
+        "E2E_T3_05_NoHead_NoCtrl_PhoneOnly_ManualRide_VoltageUnavailable"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide"
+      ]
+    },
+    "F7": {
+      "name": "Multi-Vehicle VehicleProfile & 4D Ports",
+      "area": "A2",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A2_02_VehicleProfilePresetFactories",
+        "E2E_T1_A2_04_LossyCodableVehicleProfileRoundTrip",
+        "E2E_T1_A2_05_DomainPortsAndCapabilitiesContracts"
+      ],
+      "tier2": [
+        "E2E_T2_A2_01_CorruptVehicleProfileAndMissingPluginID",
+        "E2E_T2_A2_03_BatteryPackSpecBoundaryVoltages"
+      ],
+      "tier3": [
+        "E2E_T3_01_NinebotHead_LingboCtrl_5inDisplay_MixedPercentAndVoltage_AutoRide",
+        "E2E_T3_10_MultiVehicleSwitchIsolation_Keychain_Waterfall_WhPerKm",
+        "E2E_T3_32_MultiPluginVehicleProfile_LossyPersistenceAndSlotBindingsRoundTrip"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_04_MultiVehicleFleetDeleteRetainsHistoryAndExports"
+      ]
+    },
+    "F8": {
+      "name": "Versioned Lossy Codable",
+      "area": "A2",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A2_03_LossyCodableRideSessionRecordForwardCompat",
+        "E2E_T1_A2_04_LossyCodableVehicleProfileRoundTrip"
+      ],
+      "tier2": [
+        "E2E_T2_A2_01_CorruptVehicleProfileAndMissingPluginID",
+        "E2E_T2_A2_02_RideSessionRecordUnknownEnumAndCorruptSample",
+        "E2E_T2_A3_02_LegacyGPSIMUWithHighPowerNotMutatedToLingbo",
+        "E2E_T2_A8_05_NinebotOutOfRangeSentinelsAndUnknownNUSChannel"
+      ],
+      "tier3": [
+        "E2E_T3_16_CorruptHistoryRecoveryPlusProfileDeletePlusLegacyImport",
+        "E2E_T3_32_MultiPluginVehicleProfile_LossyPersistenceAndSlotBindingsRoundTrip"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_05_LegacyUserUpgradeHistoryAndCredentialMigration"
+      ]
+    },
+    "F9": {
+      "name": "Hardened RideHistoryStore",
+      "area": "A3",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A3_01_RideHistoryStoreGlobalAndPerProfileFilter",
+        "E2E_T1_A3_02_RideHistoryPerProfileWhPerKmLearning",
+        "E2E_T1_A3_04_ProfileStoreCRUDAndDeleteRetainsHistory"
+      ],
+      "tier2": [
+        "E2E_T2_A3_01_CorruptHistoryJSONRenamesToCorruptTimestampNoOverwrite",
+        "E2E_T2_A3_02_LegacyGPSIMUWithHighPowerNotMutatedToLingbo",
+        "E2E_T2_A3_06_RideHistory100RecordCapAndTrackCleanup"
+      ],
+      "tier3": [
+        "E2E_T3_10_MultiVehicleSwitchIsolation_Keychain_Waterfall_WhPerKm",
+        "E2E_T3_16_CorruptHistoryRecoveryPlusProfileDeletePlusLegacyImport",
+        "E2E_T3_38_FarDriver_FaultFlags_And_DalyBMS_Temp_TripRecorderArchive"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_04_MultiVehicleFleetDeleteRetainsHistoryAndExports",
+        "E2E_T4_05_LegacyUserUpgradeHistoryAndCredentialMigration"
+      ]
+    },
+    "F10": {
+      "name": "ScopedKeychainStore",
+      "area": "A3",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A3_03_ScopedKeychainStoreIsolation"
+      ],
+      "tier2": [
+        "E2E_T2_A2_04_CredentialLoadResultCorruptedVsNotConfigured",
+        "E2E_T2_A3_04_ScopedKeychainCorruptPayloadDoesNotReturnNotConfigured"
+      ],
+      "tier3": [
+        "E2E_T3_10_MultiVehicleSwitchIsolation_Keychain_Waterfall_WhPerKm",
+        "E2E_T3_12_NinebotPairing0x5CToTelemetrySessionHandoff",
+        "E2E_T3_29_ZeehoDisplay_SecretStoreHUID_LoggerRedactionAcrossAllSlots"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_04_MultiVehicleFleetDeleteRetainsHistoryAndExports",
+        "E2E_T4_05_LegacyUserUpgradeHistoryAndCredentialMigration",
+        "E2E_T4_06_NinebotIsolated0x5CPairingWizardLifecycle"
+      ]
+    },
+    "F11": {
+      "name": "ProfileStore",
+      "area": "A3",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A3_04_ProfileStoreCRUDAndDeleteRetainsHistory"
+      ],
+      "tier2": [
+        "E2E_T2_A3_03_ProfileStoreColdStartZeroVehicles"
+      ],
+      "tier3": [
+        "E2E_T3_10_MultiVehicleSwitchIsolation_Keychain_Waterfall_WhPerKm",
+        "E2E_T3_16_CorruptHistoryRecoveryPlusProfileDeletePlusLegacyImport"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_04_MultiVehicleFleetDeleteRetainsHistoryAndExports"
+      ]
+    },
+    "F12": {
+      "name": "AppPreferencesStore",
+      "area": "A3",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A3_05_AppPreferencesStoreGlobalSettings"
+      ],
+      "tier2": [
+        "E2E_T2_A3_06_RideHistory100RecordCapAndTrackCleanup"
+      ],
+      "tier3": [],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_08_HTTPPreviewRemoteSessionAndSecurityAudit"
+      ]
+    },
+    "F13": {
+      "name": "Hardened AppLogger",
+      "area": "A3",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A3_06_AppLoggerRedactionAndRingBuffer"
+      ],
+      "tier2": [
+        "E2E_T2_A3_05_AppLoggerCaseInsensitiveAndHexRedactionEdges"
+      ],
+      "tier3": [
+        "E2E_T3_15_LoggerRedactionAcrossNinebotPairingLingboAndAmapNav",
+        "E2E_T3_29_ZeehoDisplay_SecretStoreHUID_LoggerRedactionAcrossAllSlots"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_06_NinebotIsolated0x5CPairingWizardLifecycle",
+        "E2E_T4_08_HTTPPreviewRemoteSessionAndSecurityAudit"
+      ]
+    },
+    "F14": {
+      "name": "BLERadioBroker & DeviceLeaseTable",
+      "area": "A4",
+      "channels": [
+        "B",
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A4_01_MockBrokerDiscoveryAndLeaseAcquisition",
+        "E2E_T1_A4_02_UnifiedScanServiceUUIDUnion"
+      ],
+      "tier2": [
+        "E2E_T2_A4_01_BLERadioBrokerBlocksNUSOnControllerAndBMSSlots",
+        "E2E_T2_A4_02_BLERadioBrokerPreventsCrossSlotFFF0Hijack"
+      ],
+      "tier3": [
+        "E2E_T3_06_BrokerDualSlotContention_NinebotAndLingboSimultaneousPoll",
+        "E2E_T3_23_LingboCtrl_DalyBMS_FFF0_CrossSlotLeaseIsolationAndMatchConfidence",
+        "E2E_T3_24_FarDriverCtrl_JKBMS_ANTBMS_FFE0_ThreeWayCollisionIsolation",
+        "E2E_T3_31_OpenCAN_RestrictedUARTAvoidance_Plus_DalyBMS_6E400001Blocked"
+      ],
+      "tier4": [
+        "E2E_T4_03_MidRideBLEDisconnectGPSFallbackAndReconnect",
+        "E2E_T4_13_CrowdedGarageBLEContention_Ninebot_M365_OpenCAN_Lingbo_FarDriver_JK_ANT_Daly"
+      ]
+    },
+    "F15": {
+      "name": "BLELinkSession",
+      "area": "A4",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A4_03_BLELinkSessionPreSubscribeAuthAndChunking",
+        "E2E_T1_A4_04_BLELinkSessionTimeoutWriteModeFlip"
+      ],
+      "tier2": [
+        "E2E_T2_A4_03_BLELinkSessionQueueEvictionPreservesPartialOffsetGtZero",
+        "E2E_T2_A4_04_BLELinkSessionStaleAttemptTokenIgnored",
+        "E2E_T2_A4_05_CommandGuardRejectsUnauthorizedWriteBeforeTransmit"
+      ],
+      "tier3": [
+        "E2E_T3_17_BLELinkSessionMTUChunkingPlusNinebotEnc2SerialSync"
+      ],
+      "tier4": [
+        "E2E_T4_03_MidRideBLEDisconnectGPSFallbackAndReconnect"
+      ]
+    },
+    "F16": {
+      "name": "MockBLERadioBroker",
+      "area": "A4",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A4_01_MockBrokerDiscoveryAndLeaseAcquisition",
+        "E2E_T1_A4_02_UnifiedScanServiceUUIDUnion",
+        "E2E_T1_A4_03_BLELinkSessionPreSubscribeAuthAndChunking",
+        "E2E_T1_A4_04_BLELinkSessionTimeoutWriteModeFlip"
+      ],
+      "tier2": [
+        "E2E_T2_A4_02_BLERadioBrokerPreventsCrossSlotFFF0Hijack",
+        "E2E_T2_A4_03_BLELinkSessionQueueEvictionPreservesPartialOffsetGtZero",
+        "E2E_T2_A4_04_BLELinkSessionStaleAttemptTokenIgnored"
+      ],
+      "tier3": [
+        "E2E_T3_06_BrokerDualSlotContention_NinebotAndLingboSimultaneousPoll"
+      ],
+      "tier4": [
+        "E2E_T4_03_MidRideBLEDisconnectGPSFallbackAndReconnect"
+      ]
+    },
+    "F17": {
+      "name": "LocalNetworkMonitor",
+      "area": "A4",
+      "channels": [
+        "B",
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A4_05_LocalNetworkMonitorVendorNeutralContext"
+      ],
+      "tier2": [
+        "E2E_T2_A4_06_LocalNetworkMonitorNoHardcodedNinebotIP"
+      ],
+      "tier3": [
+        "E2E_T3_08_DisplayWakeCoordinatorPlusNinebot0x230x71Plus5013Probe"
+      ],
+      "tier4": [
+        "E2E_T4_07_StockNinebotWith43And7InchDisplaySwitching"
+      ]
+    },
+    "F18": {
+      "name": "TelemetryHub & FieldArbiter",
+      "area": "A5",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A5_01_FieldArbiterMixedVehicleHeadAndController",
+        "E2E_T1_A5_02_BuildWaterfallLivePreviewConsistency"
+      ],
+      "tier2": [
+        "E2E_T2_A5_01_FieldArbiterStaleObservationFallsBackAndTriggersYield",
+        "E2E_T2_A5_02_FieldArbiterSentinelNilDemotesToNextSource"
+      ],
+      "tier3": [
+        "E2E_T3_01_NinebotHead_LingboCtrl_5inDisplay_MixedPercentAndVoltage_AutoRide",
+        "E2E_T3_07_FieldArbiterYieldNotifiesNinebotAutoSlowdownOnControllerTakeover",
+        "E2E_T3_10_MultiVehicleSwitchIsolation_Keychain_Waterfall_WhPerKm",
+        "E2E_T3_14_CalibratorCircumferenceUpdatePropagatesToLingboAndSnapshot",
+        "E2E_T3_21_M365Head_FarDriverCtrl_JKBMS_FieldArbiterDecoupledPercentVoltage",
+        "E2E_T3_34_FarDriver_SpeedCalibrator_Update_PropagatesToSnapshot",
+        "E2E_T3_37_ANTBMS_LegacyAA55_Plus_M365_5AA5_FieldAuthorityPreferVehicleOrBMS"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_03_MidRideBLEDisconnectGPSFallbackAndReconnect",
+        "E2E_T4_09_AlwaysPoweredControllerAndCalibrationSession"
+      ]
+    },
+    "F19": {
+      "name": "BatteryResolver & VoltageBatteryEstimator",
+      "area": "A5",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A5_03_BatteryResolverDecoupledAndVoltageEstimator"
+      ],
+      "tier2": [
+        "E2E_T2_A5_03_VoltageEstimatorOutOfRange20VAnd120VBounds",
+        "E2E_T2_A5_04_VoltageEstimatorPlatformJumpReunlock"
+      ],
+      "tier3": [
+        "E2E_T3_02_NinebotHead_LingboCtrl_7inDisplay_VoltageEstFallback_DaylightLightSync",
+        "E2E_T3_03_NinebotHead_NoCtrl_4in3Display_PreferVehicle_NavHud",
+        "E2E_T3_05_NoHead_NoCtrl_PhoneOnly_ManualRide_VoltageUnavailable",
+        "E2E_T3_28_DalyBMS_Disconnect_BatteryResolverVoltageFallbackFromFarDriver"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_04_MultiVehicleFleetDeleteRetainsHistoryAndExports",
+        "E2E_T4_09_AlwaysPoweredControllerAndCalibrationSession",
+        "E2E_T4_14_MultiCharacteristicANTBMS_MidRideDropAndVoltageFallback"
+      ]
+    },
+    "F20": {
+      "name": "GenericControllerClient & GenericBatteryClient",
+      "area": "A6",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A6_04_GenericControllerClientAlwaysPoweredAndWatchdog",
+        "E2E_T1_A6_05_GenericBatteryClientShellLifecycle"
+      ],
+      "tier2": [
+        "E2E_T2_A6_03_AutoRideMotionVetoAnd3SecondPowerOffDebounce"
+      ],
+      "tier3": [
+        "E2E_T3_04_NoHead_LingboCtrlAlwaysPowered_NoDisplay_MotionDerived",
+        "E2E_T3_27_ANTBMS_CharacteristicPreset_GenericBatteryClient_FirstWriteUUID"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_03_MidRideBLEDisconnectGPSFallbackAndReconnect",
+        "E2E_T4_09_AlwaysPoweredControllerAndCalibrationSession"
+      ]
+    },
+    "F21": {
+      "name": "CapabilityRouter & DisplayWakeCoordinator",
+      "area": "A6",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A6_02_DisplayWakeCoordinatorEpochAndDelay"
+      ],
+      "tier2": [
+        "E2E_T2_A6_06_DisplayWakeCoordinatorCooldownAndStaleEpoch"
+      ],
+      "tier3": [
+        "E2E_T3_02_NinebotHead_LingboCtrl_7inDisplay_VoltageEstFallback_DaylightLightSync",
+        "E2E_T3_07_FieldArbiterYieldNotifiesNinebotAutoSlowdownOnControllerTakeover",
+        "E2E_T3_08_DisplayWakeCoordinatorPlusNinebot0x230x71Plus5013Probe",
+        "E2E_T3_22_NoHead_FarDriverCtrl_AutoParamSync_CapabilityRouterLoggingOnly",
+        "E2E_T3_35_NinebotHead_ZeehoPullDisplay_DisplayWakeCoordinatorIntegration"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide"
+      ]
+    },
+    "F22": {
+      "name": "5-State AutoRideSessionController",
+      "area": "A6",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A6_01_FiveStateAutoRideFullHappyLifecycle"
+      ],
+      "tier2": [
+        "E2E_T2_A6_01_AutoRideStandbyBLEIneligibleZeroTrigger",
+        "E2E_T2_A6_02_AutoRideArmedWashBikeSilentDiscardZeroNotifications",
+        "E2E_T2_A6_03_AutoRideMotionVetoAnd3SecondPowerOffDebounce",
+        "E2E_T2_A6_04_AutoRideGraceFreezesGPSAndDiscardsShortFragment",
+        "E2E_T2_A6_05_AutoRideNoHardwareProfileManualOverride"
+      ],
+      "tier3": [
+        "E2E_T3_01_NinebotHead_LingboCtrl_5inDisplay_MixedPercentAndVoltage_AutoRide",
+        "E2E_T3_04_NoHead_LingboCtrlAlwaysPowered_NoDisplay_MotionDerived",
+        "E2E_T3_05_NoHead_NoCtrl_PhoneOnly_ManualRide_VoltageUnavailable",
+        "E2E_T3_09_AutoRidePowerOffGracePlusHTTPPreviewServerLiveControl",
+        "E2E_T3_26_JKBMS_AlwaysOnInStandby_NeverTriggersAutoRide_FarDriverIgnitionPromotes"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_02_GarageWalkByAndBikeWashNoFalseRecording",
+        "E2E_T4_09_AlwaysPoweredControllerAndCalibrationSession"
+      ]
+    },
+    "F23": {
+      "name": "TripRecorder",
+      "area": "A6",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A6_03_TripRecorderArmedPreBufferStitching"
+      ],
+      "tier2": [
+        "E2E_T2_A6_02_AutoRideArmedWashBikeSilentDiscardZeroNotifications",
+        "E2E_T2_A6_04_AutoRideGraceFreezesGPSAndDiscardsShortFragment"
+      ],
+      "tier3": [
+        "E2E_T3_05_NoHead_NoCtrl_PhoneOnly_ManualRide_VoltageUnavailable",
+        "E2E_T3_09_AutoRidePowerOffGracePlusHTTPPreviewServerLiveControl",
+        "E2E_T3_38_FarDriver_FaultFlags_And_DalyBMS_Temp_TripRecorderArchive"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_02_GarageWalkByAndBikeWashNoFalseRecording",
+        "E2E_T4_03_MidRideBLEDisconnectGPSFallbackAndReconnect"
+      ]
+    },
+    "F24": {
+      "name": "Generic Calibrators",
+      "area": "A5",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A5_04_GenericCalibratorsGPSAnd100m"
+      ],
+      "tier2": [
+        "E2E_T2_A5_05_CalibratorRejectsNoisyOrLowSpeedSamples"
+      ],
+      "tier3": [
+        "E2E_T3_14_CalibratorCircumferenceUpdatePropagatesToLingboAndSnapshot",
+        "E2E_T3_34_FarDriver_SpeedCalibrator_Update_PropagatesToSnapshot"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_09_AlwaysPoweredControllerAndCalibrationSession"
+      ]
+    },
+    "F25": {
+      "name": "PowerFXState & DemoRideSimulator",
+      "area": "A5",
+      "channels": [
+        "B",
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A5_05_PowerFXAndDemoSimulatorColdStart"
+      ],
+      "tier2": [
+        "E2E_T2_A5_06_DemoSimulatorAndPowerFXBoundaryClamping"
+      ],
+      "tier3": [
+        "E2E_T3_11_DemoModePlusHTTPPreviewPlus120FPSFrameGate"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_08_HTTPPreviewRemoteSessionAndSecurityAudit"
+      ]
+    },
+    "F26": {
+      "name": "DashScreenProfile & ReactiveLayout",
+      "area": "A7",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A7_01_DashScreenProfilesAndReactiveLayoutMetrics"
+      ],
+      "tier2": [
+        "E2E_T2_A7_01_All11ThemesFixedSkeletonNilTelemetryRender"
+      ],
+      "tier3": [
+        "E2E_T3_03_NinebotHead_NoCtrl_4in3Display_PreferVehicle_NavHud",
+        "E2E_T3_18_ScreenProfileSwitch5inTo7inRebuildsPixelBufferPool",
+        "E2E_T3_20_OpenCANHead_ZeehoPullDisplay_Dynamic0x10Rescale_ReactiveLayout"
+      ],
+      "tier4": [
+        "E2E_T4_07_StockNinebotWith43And7InchDisplaySwitching"
+      ]
+    },
+    "F27": {
+      "name": "DashboardRenderer & ThemeRegistry",
+      "area": "A7",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A7_02_DashboardRendererDynamicPixelBufferPoolAndThemeRegistry",
+        "E2E_T1_A7_06_All11ThemesRenderNonEmptyBuffersAcrossProfiles"
+      ],
+      "tier2": [
+        "E2E_T2_A7_01_All11ThemesFixedSkeletonNilTelemetryRender"
+      ],
+      "tier3": [
+        "E2E_T3_01_NinebotHead_LingboCtrl_5inDisplay_MixedPercentAndVoltage_AutoRide",
+        "E2E_T3_11_DemoModePlusHTTPPreviewPlus120FPSFrameGate",
+        "E2E_T3_18_ScreenProfileSwitch5inTo7inRebuildsPixelBufferPool",
+        "E2E_T3_33_OpenCAN_TPMSAlert_Plus_ZeehoPullDisplay_RendererOverlay"
+      ],
+      "tier4": [
+        "E2E_T4_07_StockNinebotWith43And7InchDisplaySwitching",
+        "E2E_T4_08_HTTPPreviewRemoteSessionAndSecurityAudit"
+      ]
+    },
+    "F28": {
+      "name": "11 Fixed-Skeleton Themes & DashboardFrameGate",
+      "area": "A7",
+      "channels": [
+        "B",
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A7_03_DashboardFrameGate120FPSAndIdleDrain",
+        "E2E_T1_A7_06_All11ThemesRenderNonEmptyBuffersAcrossProfiles"
+      ],
+      "tier2": [
+        "E2E_T2_A7_01_All11ThemesFixedSkeletonNilTelemetryRender",
+        "E2E_T2_A7_04_DashboardFrameGateBoundaryFPS0And240"
+      ],
+      "tier3": [
+        "E2E_T3_02_NinebotHead_LingboCtrl_7inDisplay_VoltageEstFallback_DaylightLightSync",
+        "E2E_T3_11_DemoModePlusHTTPPreviewPlus120FPSFrameGate",
+        "E2E_T3_13_WeatherRainAlertPlusTPMSAlertPlusNavHUDInRenderer",
+        "E2E_T3_36_OpenCastWebSocketAndMJPEG_120FPSFrameGateThrottling"
+      ],
+      "tier4": [
+        "E2E_T4_07_StockNinebotWith43And7InchDisplaySwitching",
+        "E2E_T4_08_HTTPPreviewRemoteSessionAndSecurityAudit"
+      ]
+    },
+    "F29": {
+      "name": "ERideNavigation",
+      "area": "A7",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_A7_04_ERideNavigationRouteAndWeatherAlert"
+      ],
+      "tier2": [
+        "E2E_T2_A7_05_AmapNavigationAndWeatherMalformedJSON"
+      ],
+      "tier3": [
+        "E2E_T3_03_NinebotHead_NoCtrl_4in3Display_PreferVehicle_NavHud",
+        "E2E_T3_13_WeatherRainAlertPlusTPMSAlertPlusNavHUDInRenderer",
+        "E2E_T3_15_LoggerRedactionAcrossNinebotPairingLingboAndAmapNav"
+      ],
+      "tier4": [
+        "E2E_T4_07_StockNinebotWith43And7InchDisplaySwitching"
+      ]
+    },
+    "F30": {
+      "name": "ERidePreviewServer",
+      "area": "A7",
+      "channels": [
+        "B",
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A7_05_HTTPPreviewServerTokenFlowAndMJPEG"
+      ],
+      "tier2": [
+        "E2E_T2_A7_02_HTTPPreviewServerRejectsGETMutationsAndBadTokens403",
+        "E2E_T2_A7_03_HTTPPreviewServerHasActiveStreamClientsConcurrentNoDeadlock"
+      ],
+      "tier3": [
+        "E2E_T3_09_AutoRidePowerOffGracePlusHTTPPreviewServerLiveControl",
+        "E2E_T3_11_DemoModePlusHTTPPreviewPlus120FPSFrameGate",
+        "E2E_T3_15_LoggerRedactionAcrossNinebotPairingLingboAndAmapNav",
+        "E2E_T3_19_M365Head_OpenCastPushDisplay8848_HTTPPreview8080_PortCoexistence",
+        "E2E_T3_30_OpenCastPortConflict8848_HTTPPreview8080RemainsHealthy"
+      ],
+      "tier4": [
+        "E2E_T4_08_HTTPPreviewRemoteSessionAndSecurityAudit",
+        "E2E_T4_11_XiaomiM365_FarDriver_JKBMS_OpenCastCommuteRide"
+      ]
+    },
+    "F31": {
+      "name": "PluginControllerLingbo",
+      "area": "A8",
+      "channels": [
+        "B",
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A8_01_LingboPluginRealFramesAndMotorCoeff"
+      ],
+      "tier2": [
+        "E2E_T2_A8_01_LingboRejectsBlindGenericFFF0AllowsBoundUUID",
+        "E2E_T2_A8_02_LingboDataDropFirst2NonZeroSliceStartIndex",
+        "E2E_T2_A8_03_LingboAndNinebot10000IterationFuzzZeroCrashes"
+      ],
+      "tier3": [
+        "E2E_T3_04_NoHead_LingboCtrlAlwaysPowered_NoDisplay_MotionDerived",
+        "E2E_T3_06_BrokerDualSlotContention_NinebotAndLingboSimultaneousPoll",
+        "E2E_T3_14_CalibratorCircumferenceUpdatePropagatesToLingboAndSnapshot",
+        "E2E_T3_15_LoggerRedactionAcrossNinebotPairingLingboAndAmapNav",
+        "E2E_T3_23_LingboCtrl_DalyBMS_FFF0_CrossSlotLeaseIsolationAndMatchConfidence"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_09_AlwaysPoweredControllerAndCalibrationSession"
+      ]
+    },
+    "F32": {
+      "name": "PluginVehicleNinebot",
+      "area": "A8",
+      "channels": [
+        "B",
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A8_02_NinebotVehicleSessionEnc2AndRegisterDecode",
+        "E2E_T1_A8_03_NinebotPairingSession0x5CWizardAndJSONExport"
+      ],
+      "tier2": [
+        "E2E_T2_A1_03_ArchGuardCatchesSendRawHexOutsideDebug",
+        "E2E_T2_A1_04_ReleaseBuildStripsSendRawHexAndDebugProbe",
+        "E2E_T2_A8_03_LingboAndNinebot10000IterationFuzzZeroCrashes",
+        "E2E_T2_A8_04_NinebotTelemetrySessionRejects0x5CAndNoSendRawHex",
+        "E2E_T2_A8_05_NinebotOutOfRangeSentinelsAndUnknownNUSChannel"
+      ],
+      "tier3": [
+        "E2E_T3_06_BrokerDualSlotContention_NinebotAndLingboSimultaneousPoll",
+        "E2E_T3_07_FieldArbiterYieldNotifiesNinebotAutoSlowdownOnControllerTakeover",
+        "E2E_T3_08_DisplayWakeCoordinatorPlusNinebot0x230x71Plus5013Probe",
+        "E2E_T3_12_NinebotPairing0x5CToTelemetrySessionHandoff",
+        "E2E_T3_13_WeatherRainAlertPlusTPMSAlertPlusNavHUDInRenderer",
+        "E2E_T3_15_LoggerRedactionAcrossNinebotPairingLingboAndAmapNav",
+        "E2E_T3_17_BLELinkSessionMTUChunkingPlusNinebotEnc2SerialSync",
+        "E2E_T3_25_NinebotHead_M365Head_6E400001_MatchConfidenceDisambiguation",
+        "E2E_T3_35_NinebotHead_ZeehoPullDisplay_DisplayWakeCoordinatorIntegration"
+      ],
+      "tier4": [
+        "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+        "E2E_T4_02_GarageWalkByAndBikeWashNoFalseRecording",
+        "E2E_T4_05_LegacyUserUpgradeHistoryAndCredentialMigration",
+        "E2E_T4_06_NinebotIsolated0x5CPairingWizardLifecycle",
+        "E2E_T4_07_StockNinebotWith43And7InchDisplaySwitching"
+      ]
+    },
+    "F33": {
+      "name": "PluginDisplayNinebot",
+      "area": "A8",
+      "channels": [
+        "B",
+        "A"
+      ],
+      "tier1": [
+        "E2E_T1_A8_04_NinebotDisplayPluginProtocols5_43_7Inch"
+      ],
+      "tier2": [
+        "E2E_T2_A8_06_NinebotDisplayInvalidJPEGAndTruncatedHeartbeat"
+      ],
+      "tier3": [
+        "E2E_T3_02_NinebotHead_LingboCtrl_7inDisplay_VoltageEstFallback_DaylightLightSync",
+        "E2E_T3_03_NinebotHead_NoCtrl_4in3Display_PreferVehicle_NavHud",
+        "E2E_T3_08_DisplayWakeCoordinatorPlusNinebot0x230x71Plus5013Probe",
+        "E2E_T3_18_ScreenProfileSwitch5inTo7inRebuildsPixelBufferPool"
+      ],
+      "tier4": [
+        "E2E_T4_07_StockNinebotWith43And7InchDisplaySwitching"
+      ]
+    },
+    "F34": {
+      "name": "Host App Entry & Metadata",
+      "area": "A1",
+      "channels": [
+        "A",
+        "C"
+      ],
+      "tier1": [
+        "E2E_T1_A1_06_HostAppEntryAndMetadata"
+      ],
+      "tier2": [
+        "E2E_T2_A1_04_ReleaseBuildStripsSendRawHexAndDebugProbe",
+        "E2E_T2_A1_06_LegacyPathsAndLicenseCleanRoomBoundary"
+      ],
+      "tier3": [],
+      "tier4": [
+        "E2E_T4_10_FullToolchainReleaseAndCleanRoomCompliancePipeline"
+      ]
+    },
+    "F35": {
+      "name": "Composition Root",
+      "area": "A8",
+      "channels": [
+        "A",
+        "C"
+      ],
+      "tier1": [
+        "E2E_T1_A8_05_CompositionRootAndPlatformAdapters"
+      ],
+      "tier2": [
+        "E2E_T2_A1_04_ReleaseBuildStripsSendRawHexAndDebugProbe"
+      ],
+      "tier3": [],
+      "tier4": [
+        "E2E_T4_10_FullToolchainReleaseAndCleanRoomCompliancePipeline"
+      ]
+    },
+    "F36": {
+      "name": "Platform Hardware Adapters",
+      "area": "A8",
+      "channels": [
+        "A",
+        "C"
+      ],
+      "tier1": [
+        "E2E_T1_A8_05_CompositionRootAndPlatformAdapters"
+      ],
+      "tier2": [
+        "E2E_T2_A1_04_ReleaseBuildStripsSendRawHexAndDebugProbe"
+      ],
+      "tier3": [],
+      "tier4": [
+        "E2E_T4_10_FullToolchainReleaseAndCleanRoomCompliancePipeline"
+      ]
+    },
+    "F37": {
+      "name": "6 ViewModels",
+      "area": "A8",
+      "channels": [
+        "A",
+        "C"
+      ],
+      "tier1": [
+        "E2E_T1_A8_06_SixViewModelsAndFiveTabUIWiring"
+      ],
+      "tier2": [
+        "E2E_T2_A1_04_ReleaseBuildStripsSendRawHexAndDebugProbe"
+      ],
+      "tier3": [],
+      "tier4": [
+        "E2E_T4_10_FullToolchainReleaseAndCleanRoomCompliancePipeline"
+      ]
+    },
+    "F38": {
+      "name": "5-Tab SwiftUI UI",
+      "area": "A8",
+      "channels": [
+        "A",
+        "C"
+      ],
+      "tier1": [
+        "E2E_T1_A8_06_SixViewModelsAndFiveTabUIWiring"
+      ],
+      "tier2": [
+        "E2E_T2_A1_04_ReleaseBuildStripsSendRawHexAndDebugProbe"
+      ],
+      "tier3": [],
+      "tier4": [
+        "E2E_T4_10_FullToolchainReleaseAndCleanRoomCompliancePipeline"
+      ]
+    },
+    "F39": {
+      "name": "AppContainer .pullDriven Display Wiring",
+      "area": "A9",
+      "channels": [
+        "A",
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F39_01_DisplayOutputPortPullDrivenContractWiring",
+        "E2E_T1_F39_02_PullDrivenRenderPathTriggersSyncWithoutDeadlock",
+        "E2E_T1_F39_03_OnDemandChangedTogglesHighFreqRenderReadiness",
+        "E2E_T1_F39_04_PushDrivenRegressionPreservedAlongsidePullPath",
+        "E2E_T1_F39_05_PullDrivenScreenProfileRescalePropagation"
+      ],
+      "tier2": [
+        "E2E_T2_F39_01_PullFrameWhenNoRenderReadyOrStoppedReturnsNilSafely",
+        "E2E_T2_F39_02_ConcurrentPullFrameAndScreenProfileResizeNoDeadlock",
+        "E2E_T2_F39_03_OnDemandChangedFalseSuppressesUnnecessaryPullRenders",
+        "E2E_T2_F39_04_ArchGuardRule5ZeroDispatchQueueSyncInAppAndPackages",
+        "E2E_T2_F39_05_PullDrivenZeroWidthOrHeightProfileClampedSafely"
+      ],
+      "tier3": [
+        "E2E_T3_20_OpenCANHead_ZeehoPullDisplay_Dynamic0x10Rescale_ReactiveLayout",
+        "E2E_T3_33_OpenCAN_TPMSAlert_Plus_ZeehoPullDisplay_RendererOverlay",
+        "E2E_T3_35_NinebotHead_ZeehoPullDisplay_DisplayWakeCoordinatorIntegration"
+      ],
+      "tier4": [
+        "E2E_T4_11_XiaomiM365_FarDriver_JKBMS_OpenCastCommuteRide",
+        "E2E_T4_12_OpenCANRetrofit_ZeehoPXCPullDisplay_DynamicResizeRide",
+        "E2E_T4_17_Phase2HostGeneralization_BuilderToGarageToDashboardE2E",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F40": {
+      "name": "AppContainer & GarageViewModel Display Lifecycle Generalization",
+      "area": "A9",
+      "channels": [
+        "A",
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F40_01_GenericDisplayConfigDecodingAcrossAllThreeDisplays",
+        "E2E_T1_F40_02_ActivateAndReloadProfileForPhase2Displays",
+        "E2E_T1_F40_03_GeneralizedDisplayReachabilityProbeDispatch",
+        "E2E_T1_F40_04_GeneralizedStartStreamingLifecycle",
+        "E2E_T1_F40_05_GarageViewModelActiveDisplayModelNameGeneric"
+      ],
+      "tier2": [
+        "E2E_T2_F40_01_CorruptPluginConfigJSONFallsBackToDefaultsWithoutCrash",
+        "E2E_T2_F40_02_UnknownDisplayPluginIDDegradesGracefullyToNilDisplay",
+        "E2E_T2_F40_03_StartStreamingWithoutWiFiOrInvalidTargetIPReportsNotice",
+        "E2E_T2_F40_04_ReloadInPlaceDisplayPluginSwitchTriggersCleanRebind",
+        "E2E_T2_F40_05_ZeroHardcodedNinebotDisplayPluginChecksInLifecycleMethods"
+      ],
+      "tier3": [
+        "E2E_T3_35_NinebotHead_ZeehoPullDisplay_DisplayWakeCoordinatorIntegration",
+        "E2E_T3_39_PluginRegistryOrdering_VehicleBuilder_AppContainerReloadInPlace"
+      ],
+      "tier4": [
+        "E2E_T4_12_OpenCANRetrofit_ZeehoPXCPullDisplay_DynamicResizeRide",
+        "E2E_T4_16_OpenCastPortCollisionRecoveryAndMultiVehicleFleetSwitch",
+        "E2E_T4_17_Phase2HostGeneralization_BuilderToGarageToDashboardE2E",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F41": {
+      "name": "AppContainer Slot 1/3/4 & Credential Generalization + Host Invariants",
+      "area": "A9",
+      "channels": [
+        "A",
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F41_01_GeneralizedCredentialSummaryForNonNinebotSlot1",
+        "E2E_T1_F41_02_SlotPeripheralBindingsRoundTripSlot1And3And4",
+        "E2E_T1_F41_03_GeneralizedSlotScanAndMatchConfidencePartitioning",
+        "E2E_T1_F41_04_AutoParamSyncCapabilityRemainsLoggingOnly",
+        "E2E_T1_F41_05_GenericBatteryClientFirstWriteCharAndIneligiblePower"
+      ],
+      "tier2": [
+        "E2E_T2_F41_01_CorruptSlotPeripheralBindingsJSONRecoversEmptyBindings",
+        "E2E_T2_F41_02_SecretStoreCorruptedCredentialSurfacesCorruptedNotNotConfigured",
+        "E2E_T2_F41_03_AutoParamSyncExtremeValuesNeverMutateVehicleCalibration",
+        "E2E_T2_F41_04_GenericBatteryClientEmptyWriteUUIDsSkipsWriteSafely",
+        "E2E_T2_F41_05_GenericBatteryClientDriverSpoofingIgnitionOnForcedIneligible"
+      ],
+      "tier3": [
+        "E2E_T3_22_NoHead_FarDriverCtrl_AutoParamSync_CapabilityRouterLoggingOnly",
+        "E2E_T3_26_JKBMS_AlwaysOnInStandby_NeverTriggersAutoRide_FarDriverIgnitionPromotes",
+        "E2E_T3_27_ANTBMS_CharacteristicPreset_GenericBatteryClient_FirstWriteUUID",
+        "E2E_T3_32_MultiPluginVehicleProfile_LossyPersistenceAndSlotBindingsRoundTrip",
+        "E2E_T3_39_PluginRegistryOrdering_VehicleBuilder_AppContainerReloadInPlace"
+      ],
+      "tier4": [
+        "E2E_T4_11_XiaomiM365_FarDriver_JKBMS_OpenCastCommuteRide",
+        "E2E_T4_12_OpenCANRetrofit_ZeehoPXCPullDisplay_DynamicResizeRide",
+        "E2E_T4_14_MultiCharacteristicANTBMS_MidRideDropAndVoltageFallback",
+        "E2E_T4_15_DalyBMS_0xA5And0xD2_Plus_FarDriver_SecurityAndFuzzStressRide",
+        "E2E_T4_17_Phase2HostGeneralization_BuilderToGarageToDashboardE2E",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F42": {
+      "name": "PluginRegistry, VehicleBuilderSheetView, GarageView & Generic Config Sheet",
+      "area": "A9",
+      "channels": [
+        "A",
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F42_01_PluginRegistrySlot1OrderingAndAll11Descriptors",
+        "E2E_T1_F42_02_PluginRegistrySlot4PickerAndMakeBatteryDriver",
+        "E2E_T1_F42_03_VehicleBuilderSlot4BatteryPickerAndAuthorityRecompute",
+        "E2E_T1_F42_04_GarageViewSlot4BMSScanBindAndDynamicSheetRouting",
+        "E2E_T1_F42_05_GenericPluginConfigSheetJSONPersistence"
+      ],
+      "tier2": [
+        "E2E_T2_F42_01_PluginRegistrySlot1OpenCANStrictlyLastInvariant",
+        "E2E_T2_F42_02_PluginRegistryUnknownIDReturnsNilFactoriesAndDescriptor",
+        "E2E_T2_F42_03_VehicleBuilderAuthorityRecomputeWithAllFourSlotsEmptyOrBMSOnly",
+        "E2E_T2_F42_04_GarageViewMissingPluginConfigOpensGenericSheetWithDefaults",
+        "E2E_T2_F42_05_Slot4PickerToggleNilToJKToDalyClearsStaleDriverState"
+      ],
+      "tier3": [
+        "E2E_T3_25_NinebotHead_M365Head_6E400001_MatchConfidenceDisambiguation",
+        "E2E_T3_32_MultiPluginVehicleProfile_LossyPersistenceAndSlotBindingsRoundTrip",
+        "E2E_T3_39_PluginRegistryOrdering_VehicleBuilder_AppContainerReloadInPlace"
+      ],
+      "tier4": [
+        "E2E_T4_13_CrowdedGarageBLEContention_Ninebot_M365_OpenCAN_Lingbo_FarDriver_JK_ANT_Daly",
+        "E2E_T4_16_OpenCastPortCollisionRecoveryAndMultiVehicleFleetSwitch",
+        "E2E_T4_17_Phase2HostGeneralization_BuilderToGarageToDashboardE2E",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F43": {
+      "name": "Manifest, ArchGuard, XcodeGen & E2E Tooling Phase 2 Sync",
+      "area": "A1",
+      "channels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tier1": [
+        "E2E_T1_F43_01_SwiftPM18LibsAnd17TestTargetsDependencyWall",
+        "E2E_T1_F43_02_ArchGuardAll8PluginsInNoUIModulesPass",
+        "E2E_T1_F43_03_GenerateProject18ProductsSyncAndZeroTeam",
+        "E2E_T1_F43_04_DualXcodeBuildZeroWarningsAndDebugSymbolStrip",
+        "E2E_T1_F43_05_E2EMatrixAndRunnerPhase2Sync"
+      ],
+      "tier2": [
+        "E2E_T2_F43_01_ArchGuardCatchesVendorIdentifiersForAll8Phase2VendorsInKernel",
+        "E2E_T2_F43_02_ArchGuardCatchesDataSubscriptInAll8Phase2Plugins",
+        "E2E_T2_F43_03_ArchGuardCatchesUIKitOrCoreBluetoothImportInPhase2Plugins",
+        "E2E_T2_F43_04_ArchGuardCatchesMissingPluginFromNoUIModulesAndCrossPluginImport",
+        "E2E_T2_F43_05_GenerateProjectDetectsMissingPhase2ProductAndTeamLeak"
+      ],
+      "tier3": [
+        "E2E_T3_40_Phase2FullToolchain_ArchGuard_XcodeGen_ZeroTestableImport"
+      ],
+      "tier4": [
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F44": {
+      "name": "PluginVehicleM365",
+      "area": "A8",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F44_01_M365_55AA_TelemetryDecodeAndPowerOn",
+        "E2E_T1_F44_02_M365_5AA5_VariantDecodeAndConfigPersistence",
+        "E2E_T1_F44_03_M365_CommandGuardAllowsReadOnly0x20_0x21_0x22",
+        "E2E_T1_F44_04_M365_MatchConfidencePrefersMIScooterAndBoundID",
+        "E2E_T1_F44_05_M365_FullLifecycleWithMockBrokerAndSessionStartStop"
+      ],
+      "tier2": [
+        "E2E_T2_F44_01_M365_DataDropFirstNonZeroStartIndexSliceSafety",
+        "E2E_T2_F44_02_M365_CommandGuardRejectsWritesAndMiAuthOpcodes",
+        "E2E_T2_F44_03_M365_MatchConfidenceRejectsNinebotEnc2AndUnboundGeneric6E400001",
+        "E2E_T2_F44_04_M365_BadChecksumTruncatedMTUAndSentinelSanitization",
+        "E2E_T2_F44_05_M365_10000IterationDeterministicFuzzZeroCrashes"
+      ],
+      "tier3": [
+        "E2E_T3_19_M365Head_OpenCastPushDisplay8848_HTTPPreview8080_PortCoexistence",
+        "E2E_T3_21_M365Head_FarDriverCtrl_JKBMS_FieldArbiterDecoupledPercentVoltage",
+        "E2E_T3_25_NinebotHead_M365Head_6E400001_MatchConfidenceDisambiguation",
+        "E2E_T3_31_OpenCAN_RestrictedUARTAvoidance_Plus_DalyBMS_6E400001Blocked",
+        "E2E_T3_37_ANTBMS_LegacyAA55_Plus_M365_5AA5_FieldAuthorityPreferVehicleOrBMS"
+      ],
+      "tier4": [
+        "E2E_T4_11_XiaomiM365_FarDriver_JKBMS_OpenCastCommuteRide",
+        "E2E_T4_13_CrowdedGarageBLEContention_Ninebot_M365_OpenCAN_Lingbo_FarDriver_JK_ANT_Daly",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F45": {
+      "name": "PluginVehicleOpenCAN",
+      "area": "A8",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F45_01_OpenCAN_SLCANStandardAndExtendedFrames",
+        "E2E_T1_F45_02_OpenCAN_GVRETBinaryFramesAndTPMS",
+        "E2E_T1_F45_03_OpenCAN_Custom128BitUUIDAndNoCollisionWithReservedUUIDs",
+        "E2E_T1_F45_04_OpenCAN_ConfigPresetBaudAndEndiannessRoundTrip",
+        "E2E_T1_F45_05_OpenCAN_FullBrokerLifecycleAndIgnitionPowerEvidence"
+      ],
+      "tier2": [
+        "E2E_T2_F45_01_OpenCAN_DataDropFirstNonZeroStartIndexSliceSafety",
+        "E2E_T2_F45_02_OpenCAN_DenyAllCommandGuardRejectsEveryOutboundWrite",
+        "E2E_T2_F45_03_OpenCAN_MatchConfidenceRejectsFFE0_FFF0_6E400001AndUnbound",
+        "E2E_T2_F45_04_OpenCAN_MalformedSLCAN_InvalidDLC_TruncatedGVRET_AndSentinels",
+        "E2E_T2_F45_05_OpenCAN_10000IterationDeterministicFuzzZeroCrashes"
+      ],
+      "tier3": [
+        "E2E_T3_20_OpenCANHead_ZeehoPullDisplay_Dynamic0x10Rescale_ReactiveLayout",
+        "E2E_T3_31_OpenCAN_RestrictedUARTAvoidance_Plus_DalyBMS_6E400001Blocked",
+        "E2E_T3_33_OpenCAN_TPMSAlert_Plus_ZeehoPullDisplay_RendererOverlay"
+      ],
+      "tier4": [
+        "E2E_T4_12_OpenCANRetrofit_ZeehoPXCPullDisplay_DynamicResizeRide",
+        "E2E_T4_13_CrowdedGarageBLEContention_Ninebot_M365_OpenCAN_Lingbo_FarDriver_JK_ANT_Daly",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F46": {
+      "name": "PluginDisplayZeeho",
+      "area": "A8",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F46_01_Zeeho_DeliveryModePullDrivenAndLocalNetworkMatch",
+        "E2E_T1_F46_02_Zeeho_UDP10930ProbeReachabilitySuccess",
+        "E2E_T1_F46_03_Zeeho_RSA_HUIDHandshakeAndSecretRedaction",
+        "E2E_T1_F46_04_Zeeho_0x10ScreenProfileNegotiationEmitsCallback",
+        "E2E_T1_F46_05_Zeeho_0x0072PullFrameRequestInvokesCallbackAndSendsFrame"
+      ],
+      "tier2": [
+        "E2E_T2_F46_01_Zeeho_DataDropFirstNonZeroStartIndexSliceSafety",
+        "E2E_T2_F46_02_Zeeho_ProbeReachabilityTimeoutAndWrongSubnetReturnsFalse",
+        "E2E_T2_F46_03_Zeeho_Malformed0x10_0x0072_AndNilPullCallbackSafety",
+        "E2E_T2_F46_04_Zeeho_SecretRedactionAndZeroSecretsInPluginConfigs",
+        "E2E_T2_F46_05_Zeeho_10000IterationDeterministicFuzzZeroCrashes"
+      ],
+      "tier3": [
+        "E2E_T3_20_OpenCANHead_ZeehoPullDisplay_Dynamic0x10Rescale_ReactiveLayout",
+        "E2E_T3_29_ZeehoDisplay_SecretStoreHUID_LoggerRedactionAcrossAllSlots",
+        "E2E_T3_33_OpenCAN_TPMSAlert_Plus_ZeehoPullDisplay_RendererOverlay",
+        "E2E_T3_35_NinebotHead_ZeehoPullDisplay_DisplayWakeCoordinatorIntegration"
+      ],
+      "tier4": [
+        "E2E_T4_12_OpenCANRetrofit_ZeehoPXCPullDisplay_DynamicResizeRide",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F47": {
+      "name": "PluginDisplayOpenCast",
+      "area": "A8",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F47_01_OpenCast_DefaultPort8848AndPushDrivenMode",
+        "E2E_T1_F47_02_OpenCast_HTTPMJPEGStreamReceivesSubmittedFrames",
+        "E2E_T1_F47_03_OpenCast_RFC6455WebSocketUpgradeAndBinaryFrames",
+        "E2E_T1_F47_04_OpenCast_ScreenProfilePresetAndRuntimeUpdate",
+        "E2E_T1_F47_05_OpenCast_CleanStopReleasesPortAndResetsStats"
+      ],
+      "tier2": [
+        "E2E_T2_F47_01_OpenCast_PortConflictDetectedWhenPort8848AlreadyBound",
+        "E2E_T2_F47_02_OpenCast_DataDropFirstNonZeroStartIndexSliceSafety",
+        "E2E_T2_F47_03_OpenCast_MalformedWebSocketHandshakeAndTruncatedHTTPRequests",
+        "E2E_T2_F47_04_OpenCast_EmptyPixelBufferZeroFPSAndRapidStartStop",
+        "E2E_T2_F47_05_OpenCast_10000IterationDeterministicFuzzZeroCrashes"
+      ],
+      "tier3": [
+        "E2E_T3_19_M365Head_OpenCastPushDisplay8848_HTTPPreview8080_PortCoexistence",
+        "E2E_T3_30_OpenCastPortConflict8848_HTTPPreview8080RemainsHealthy",
+        "E2E_T3_36_OpenCastWebSocketAndMJPEG_120FPSFrameGateThrottling"
+      ],
+      "tier4": [
+        "E2E_T4_11_XiaomiM365_FarDriver_JKBMS_OpenCastCommuteRide",
+        "E2E_T4_16_OpenCastPortCollisionRecoveryAndMultiVehicleFleetSwitch",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F48": {
+      "name": "PluginControllerFarDriver",
+      "area": "A8",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F48_01_FarDriver_0xAAFramesWithValidCRC16Decode",
+        "E2E_T1_F48_02_FarDriver_AutoParamSyncCapabilityEmission",
+        "E2E_T1_F48_03_FarDriver_CommandGuardAllowsReadOnlyKeepaliveOnly",
+        "E2E_T1_F48_04_FarDriver_MatchConfidenceWhitelistAndBoundID",
+        "E2E_T1_F48_05_FarDriver_ConfigPolePairsAndCircumferenceCalculation"
+      ],
+      "tier2": [
+        "E2E_T2_F48_01_FarDriver_DataDropFirstNonZeroStartIndexSliceSafety",
+        "E2E_T2_F48_02_FarDriver_CommandGuardRejectsParamWritesAndThrottleOverrides",
+        "E2E_T2_F48_03_FarDriver_MatchConfidenceRejectsUnboundGenericFFE0AndBMSNames",
+        "E2E_T2_F48_04_FarDriver_BadCRC16_GarbageResync_AndOutOfRangeSentinels",
+        "E2E_T2_F48_05_FarDriver_10000IterationDeterministicFuzzZeroCrashes"
+      ],
+      "tier3": [
+        "E2E_T3_21_M365Head_FarDriverCtrl_JKBMS_FieldArbiterDecoupledPercentVoltage",
+        "E2E_T3_22_NoHead_FarDriverCtrl_AutoParamSync_CapabilityRouterLoggingOnly",
+        "E2E_T3_24_FarDriverCtrl_JKBMS_ANTBMS_FFE0_ThreeWayCollisionIsolation",
+        "E2E_T3_26_JKBMS_AlwaysOnInStandby_NeverTriggersAutoRide_FarDriverIgnitionPromotes",
+        "E2E_T3_28_DalyBMS_Disconnect_BatteryResolverVoltageFallbackFromFarDriver",
+        "E2E_T3_29_ZeehoDisplay_SecretStoreHUID_LoggerRedactionAcrossAllSlots",
+        "E2E_T3_34_FarDriver_SpeedCalibrator_Update_PropagatesToSnapshot",
+        "E2E_T3_38_FarDriver_FaultFlags_And_DalyBMS_Temp_TripRecorderArchive"
+      ],
+      "tier4": [
+        "E2E_T4_11_XiaomiM365_FarDriver_JKBMS_OpenCastCommuteRide",
+        "E2E_T4_13_CrowdedGarageBLEContention_Ninebot_M365_OpenCAN_Lingbo_FarDriver_JK_ANT_Daly",
+        "E2E_T4_15_DalyBMS_0xA5And0xD2_Plus_FarDriver_SecurityAndFuzzStressRide",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F49": {
+      "name": "PluginBatteryJKBMS",
+      "area": "A8",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F49_01_JKBMS_55AAEB90_0x02FrameDecode",
+        "E2E_T1_F49_02_JKBMS_InitialHandshakeAndPoll0x96_0x97",
+        "E2E_T1_F49_03_JKBMS_20ByteMTUChunkReassembly",
+        "E2E_T1_F49_04_JKBMS_MatchConfidenceJKWhitelistAndBoundID",
+        "E2E_T1_F49_05_JKBMS_HostedByGenericBatteryClientIneligiblePower"
+      ],
+      "tier2": [
+        "E2E_T2_F49_01_JKBMS_DataDropFirstNonZeroStartIndexSliceSafety",
+        "E2E_T2_F49_02_JKBMS_CommandGuardRejectsMOSFETChargeDischargeAndBalancerWrites",
+        "E2E_T2_F49_03_JKBMS_MatchConfidenceRejectsUnboundGenericFFE0AndFarDriverANTDaly",
+        "E2E_T2_F49_04_JKBMS_BadSum8_Truncated300B_GarbagePrefix_AndSentinels",
+        "E2E_T2_F49_05_JKBMS_10000IterationDeterministicFuzzZeroCrashes"
+      ],
+      "tier3": [
+        "E2E_T3_21_M365Head_FarDriverCtrl_JKBMS_FieldArbiterDecoupledPercentVoltage",
+        "E2E_T3_24_FarDriverCtrl_JKBMS_ANTBMS_FFE0_ThreeWayCollisionIsolation",
+        "E2E_T3_26_JKBMS_AlwaysOnInStandby_NeverTriggersAutoRide_FarDriverIgnitionPromotes"
+      ],
+      "tier4": [
+        "E2E_T4_11_XiaomiM365_FarDriver_JKBMS_OpenCastCommuteRide",
+        "E2E_T4_13_CrowdedGarageBLEContention_Ninebot_M365_OpenCAN_Lingbo_FarDriver_JK_ANT_Daly",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F50": {
+      "name": "PluginBatteryANTBMS",
+      "area": "A8",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F50_01_ANTBMS_7EA1_CRC16FrameDecode",
+        "E2E_T1_F50_02_ANTBMS_Legacy_AA55AAFF_140ByteFrameDecode",
+        "E2E_T1_F50_03_ANTBMS_CharacteristicPresetsCompatibleWithFirstWriteUUID",
+        "E2E_T1_F50_04_ANTBMS_CommandGuardAllowsReadOnly7EA1AndDBDB",
+        "E2E_T1_F50_05_ANTBMS_MatchConfidenceANTWhitelistAndIneligiblePower"
+      ],
+      "tier2": [
+        "E2E_T2_F50_01_ANTBMS_DataDropFirstNonZeroStartIndexSliceSafety",
+        "E2E_T2_F50_02_ANTBMS_CommandGuardRejectsThresholdAndFETControlWrites",
+        "E2E_T2_F50_03_ANTBMS_MatchConfidenceRejectsUnboundGenericFFE0AndJKFarDriverDaly",
+        "E2E_T2_F50_04_ANTBMS_BadCRC16_BadLegacySum16_MissingTrailer_AndSentinels",
+        "E2E_T2_F50_05_ANTBMS_10000IterationDeterministicFuzzZeroCrashes"
+      ],
+      "tier3": [
+        "E2E_T3_24_FarDriverCtrl_JKBMS_ANTBMS_FFE0_ThreeWayCollisionIsolation",
+        "E2E_T3_27_ANTBMS_CharacteristicPreset_GenericBatteryClient_FirstWriteUUID",
+        "E2E_T3_37_ANTBMS_LegacyAA55_Plus_M365_5AA5_FieldAuthorityPreferVehicleOrBMS"
+      ],
+      "tier4": [
+        "E2E_T4_13_CrowdedGarageBLEContention_Ninebot_M365_OpenCAN_Lingbo_FarDriver_JK_ANT_Daly",
+        "E2E_T4_14_MultiCharacteristicANTBMS_MidRideDropAndVoltageFallback",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    },
+    "F51": {
+      "name": "PluginBatteryDalyBMS",
+      "area": "A8",
+      "channels": [
+        "B"
+      ],
+      "tier1": [
+        "E2E_T1_F51_01_DalyBMS_0xA5_13ByteFramesDecode0x90To0x95",
+        "E2E_T1_F51_02_DalyBMS_0xD2_ModbusRTU0x03Decode",
+        "E2E_T1_F51_03_DalyBMS_CommandGuardAllowsReadOnly0x90To0x98And0xD2_0x03",
+        "E2E_T1_F51_04_DalyBMS_MatchConfidenceDalyWhitelistExcludesLingbo",
+        "E2E_T1_F51_05_DalyBMS_PollRotationAndGenericBatteryClientIneligible"
+      ],
+      "tier2": [
+        "E2E_T2_F51_01_DalyBMS_DataDropFirstNonZeroStartIndexSliceSafety",
+        "E2E_T2_F51_02_DalyBMS_CommandGuardRejects0xD9_0xDA_0x21_0x50Writes",
+        "E2E_T2_F51_03_DalyBMS_MatchConfidenceRejectsLingboAndUnboundGenericFFF0",
+        "E2E_T2_F51_04_DalyBMS_BadSum8_BadModbusCRC16_ShortFrames_AndSentinels",
+        "E2E_T2_F51_05_DalyBMS_10000IterationDeterministicFuzzZeroCrashes"
+      ],
+      "tier3": [
+        "E2E_T3_23_LingboCtrl_DalyBMS_FFF0_CrossSlotLeaseIsolationAndMatchConfidence",
+        "E2E_T3_28_DalyBMS_Disconnect_BatteryResolverVoltageFallbackFromFarDriver",
+        "E2E_T3_31_OpenCAN_RestrictedUARTAvoidance_Plus_DalyBMS_6E400001Blocked",
+        "E2E_T3_38_FarDriver_FaultFlags_And_DalyBMS_Temp_TripRecorderArchive"
+      ],
+      "tier4": [
+        "E2E_T4_13_CrowdedGarageBLEContention_Ninebot_M365_OpenCAN_Lingbo_FarDriver_JK_ANT_Daly",
+        "E2E_T4_15_DalyBMS_0xA5And0xD2_Plus_FarDriver_SecurityAndFuzzStressRide",
+        "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "id": "E2E_T1_A1_01_SwiftPMPackageTopology",
+      "tier": 1,
+      "area": "A1",
+      "channel": "A+B",
+      "features": [
+        "F1"
+      ]
+    },
+    {
+      "id": "E2E_T1_A1_02_XcodeProjectGeneratorCheck",
+      "tier": 1,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F2"
+      ]
+    },
+    {
+      "id": "E2E_T1_A1_03_StaticArchGuardPass",
+      "tier": 1,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F3"
+      ]
+    },
+    {
+      "id": "E2E_T1_A1_04_LicenseAndAttributionCompliance",
+      "tier": 1,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F4"
+      ]
+    },
+    {
+      "id": "E2E_T1_A1_05_LegacyCleanupVerified",
+      "tier": 1,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F5"
+      ]
+    },
+    {
+      "id": "E2E_T1_A1_06_HostAppEntryAndMetadata",
+      "tier": 1,
+      "area": "A1",
+      "channel": "A+C",
+      "features": [
+        "F34"
+      ]
+    },
+    {
+      "id": "E2E_T1_A2_01_TelemetryObservationAndUnifiedSnapshot",
+      "tier": 1,
+      "area": "A2",
+      "channel": "B",
+      "features": [
+        "F6"
+      ]
+    },
+    {
+      "id": "E2E_T1_A2_02_VehicleProfilePresetFactories",
+      "tier": 1,
+      "area": "A2",
+      "channel": "B",
+      "features": [
+        "F7"
+      ]
+    },
+    {
+      "id": "E2E_T1_A2_03_LossyCodableRideSessionRecordForwardCompat",
+      "tier": 1,
+      "area": "A2",
+      "channel": "B",
+      "features": [
+        "F8"
+      ]
+    },
+    {
+      "id": "E2E_T1_A2_04_LossyCodableVehicleProfileRoundTrip",
+      "tier": 1,
+      "area": "A2",
+      "channel": "B",
+      "features": [
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "id": "E2E_T1_A2_05_DomainPortsAndCapabilitiesContracts",
+      "tier": 1,
+      "area": "A2",
+      "channel": "B",
+      "features": [
+        "F6",
+        "F7"
+      ]
+    },
+    {
+      "id": "E2E_T1_A3_01_RideHistoryStoreGlobalAndPerProfileFilter",
+      "tier": 1,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F9"
+      ]
+    },
+    {
+      "id": "E2E_T1_A3_02_RideHistoryPerProfileWhPerKmLearning",
+      "tier": 1,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F9"
+      ]
+    },
+    {
+      "id": "E2E_T1_A3_03_ScopedKeychainStoreIsolation",
+      "tier": 1,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F10"
+      ]
+    },
+    {
+      "id": "E2E_T1_A3_04_ProfileStoreCRUDAndDeleteRetainsHistory",
+      "tier": 1,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F9",
+        "F11"
+      ]
+    },
+    {
+      "id": "E2E_T1_A3_05_AppPreferencesStoreGlobalSettings",
+      "tier": 1,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F12"
+      ]
+    },
+    {
+      "id": "E2E_T1_A3_06_AppLoggerRedactionAndRingBuffer",
+      "tier": 1,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F13"
+      ]
+    },
+    {
+      "id": "E2E_T1_A4_01_MockBrokerDiscoveryAndLeaseAcquisition",
+      "tier": 1,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F14",
+        "F16"
+      ]
+    },
+    {
+      "id": "E2E_T1_A4_02_UnifiedScanServiceUUIDUnion",
+      "tier": 1,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F14",
+        "F16"
+      ]
+    },
+    {
+      "id": "E2E_T1_A4_03_BLELinkSessionPreSubscribeAuthAndChunking",
+      "tier": 1,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F15",
+        "F16"
+      ]
+    },
+    {
+      "id": "E2E_T1_A4_04_BLELinkSessionTimeoutWriteModeFlip",
+      "tier": 1,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F15",
+        "F16"
+      ]
+    },
+    {
+      "id": "E2E_T1_A4_05_LocalNetworkMonitorVendorNeutralContext",
+      "tier": 1,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F17"
+      ]
+    },
+    {
+      "id": "E2E_T1_A5_01_FieldArbiterMixedVehicleHeadAndController",
+      "tier": 1,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F18"
+      ]
+    },
+    {
+      "id": "E2E_T1_A5_02_BuildWaterfallLivePreviewConsistency",
+      "tier": 1,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F18"
+      ]
+    },
+    {
+      "id": "E2E_T1_A5_03_BatteryResolverDecoupledAndVoltageEstimator",
+      "tier": 1,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F19"
+      ]
+    },
+    {
+      "id": "E2E_T1_A5_04_GenericCalibratorsGPSAnd100m",
+      "tier": 1,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F24"
+      ]
+    },
+    {
+      "id": "E2E_T1_A5_05_PowerFXAndDemoSimulatorColdStart",
+      "tier": 1,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F25"
+      ]
+    },
+    {
+      "id": "E2E_T1_A6_01_FiveStateAutoRideFullHappyLifecycle",
+      "tier": 1,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F22"
+      ]
+    },
+    {
+      "id": "E2E_T1_A6_02_DisplayWakeCoordinatorEpochAndDelay",
+      "tier": 1,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F21"
+      ]
+    },
+    {
+      "id": "E2E_T1_A6_03_TripRecorderArmedPreBufferStitching",
+      "tier": 1,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F23"
+      ]
+    },
+    {
+      "id": "E2E_T1_A6_04_GenericControllerClientAlwaysPoweredAndWatchdog",
+      "tier": 1,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F20"
+      ]
+    },
+    {
+      "id": "E2E_T1_A6_05_GenericBatteryClientShellLifecycle",
+      "tier": 1,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F20"
+      ]
+    },
+    {
+      "id": "E2E_T1_A7_01_DashScreenProfilesAndReactiveLayoutMetrics",
+      "tier": 1,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F26"
+      ]
+    },
+    {
+      "id": "E2E_T1_A7_02_DashboardRendererDynamicPixelBufferPoolAndThemeRegistry",
+      "tier": 1,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F27"
+      ]
+    },
+    {
+      "id": "E2E_T1_A7_03_DashboardFrameGate120FPSAndIdleDrain",
+      "tier": 1,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F28"
+      ]
+    },
+    {
+      "id": "E2E_T1_A7_04_ERideNavigationRouteAndWeatherAlert",
+      "tier": 1,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F29"
+      ]
+    },
+    {
+      "id": "E2E_T1_A7_05_HTTPPreviewServerTokenFlowAndMJPEG",
+      "tier": 1,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F30"
+      ]
+    },
+    {
+      "id": "E2E_T1_A7_06_All11ThemesRenderNonEmptyBuffersAcrossProfiles",
+      "tier": 1,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F27",
+        "F28"
+      ]
+    },
+    {
+      "id": "E2E_T1_A8_01_LingboPluginRealFramesAndMotorCoeff",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F31"
+      ]
+    },
+    {
+      "id": "E2E_T1_A8_02_NinebotVehicleSessionEnc2AndRegisterDecode",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T1_A8_03_NinebotPairingSession0x5CWizardAndJSONExport",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T1_A8_04_NinebotDisplayPluginProtocols5_43_7Inch",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F33"
+      ]
+    },
+    {
+      "id": "E2E_T1_A8_05_CompositionRootAndPlatformAdapters",
+      "tier": 1,
+      "area": "A8",
+      "channel": "A+C",
+      "features": [
+        "F35",
+        "F36"
+      ]
+    },
+    {
+      "id": "E2E_T1_A8_06_SixViewModelsAndFiveTabUIWiring",
+      "tier": 1,
+      "area": "A8",
+      "channel": "A+C",
+      "features": [
+        "F37",
+        "F38"
+      ]
+    },
+    {
+      "id": "E2E_T2_A1_01_ArchGuardCatchesVendorNameInKernel",
+      "tier": 2,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F3"
+      ]
+    },
+    {
+      "id": "E2E_T2_A1_02_ArchGuardCatchesDataSubscriptInPlugin",
+      "tier": 2,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F3"
+      ]
+    },
+    {
+      "id": "E2E_T2_A1_03_ArchGuardCatchesSendRawHexOutsideDebug",
+      "tier": 2,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F3",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T2_A1_04_ReleaseBuildStripsSendRawHexAndDebugProbe",
+      "tier": 2,
+      "area": "A1",
+      "channel": "C",
+      "features": [
+        "F32",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38"
+      ]
+    },
+    {
+      "id": "E2E_T2_A1_05_GenerateProjectDriftAndTeamLeakCheck",
+      "tier": 2,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "id": "E2E_T2_A1_06_LegacyPathsAndLicenseCleanRoomBoundary",
+      "tier": 2,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F4",
+        "F5",
+        "F34"
+      ]
+    },
+    {
+      "id": "E2E_T2_A2_01_CorruptVehicleProfileAndMissingPluginID",
+      "tier": 2,
+      "area": "A2",
+      "channel": "B",
+      "features": [
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "id": "E2E_T2_A2_02_RideSessionRecordUnknownEnumAndCorruptSample",
+      "tier": 2,
+      "area": "A2",
+      "channel": "B",
+      "features": [
+        "F6",
+        "F8"
+      ]
+    },
+    {
+      "id": "E2E_T2_A2_03_BatteryPackSpecBoundaryVoltages",
+      "tier": 2,
+      "area": "A2",
+      "channel": "B",
+      "features": [
+        "F7"
+      ]
+    },
+    {
+      "id": "E2E_T2_A2_04_CredentialLoadResultCorruptedVsNotConfigured",
+      "tier": 2,
+      "area": "A2",
+      "channel": "B",
+      "features": [
+        "F6",
+        "F10"
+      ]
+    },
+    {
+      "id": "E2E_T2_A2_05_PowerEvidenceIneligibleTierNeverPromotes",
+      "tier": 2,
+      "area": "A2",
+      "channel": "B",
+      "features": [
+        "F6"
+      ]
+    },
+    {
+      "id": "E2E_T2_A3_01_CorruptHistoryJSONRenamesToCorruptTimestampNoOverwrite",
+      "tier": 2,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F9"
+      ]
+    },
+    {
+      "id": "E2E_T2_A3_02_LegacyGPSIMUWithHighPowerNotMutatedToLingbo",
+      "tier": 2,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F8",
+        "F9"
+      ]
+    },
+    {
+      "id": "E2E_T2_A3_03_ProfileStoreColdStartZeroVehicles",
+      "tier": 2,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F11"
+      ]
+    },
+    {
+      "id": "E2E_T2_A3_04_ScopedKeychainCorruptPayloadDoesNotReturnNotConfigured",
+      "tier": 2,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F10"
+      ]
+    },
+    {
+      "id": "E2E_T2_A3_05_AppLoggerCaseInsensitiveAndHexRedactionEdges",
+      "tier": 2,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F13"
+      ]
+    },
+    {
+      "id": "E2E_T2_A3_06_RideHistory100RecordCapAndTrackCleanup",
+      "tier": 2,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F9",
+        "F12"
+      ]
+    },
+    {
+      "id": "E2E_T2_A4_01_BLERadioBrokerBlocksNUSOnControllerAndBMSSlots",
+      "tier": 2,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F14"
+      ]
+    },
+    {
+      "id": "E2E_T2_A4_02_BLERadioBrokerPreventsCrossSlotFFF0Hijack",
+      "tier": 2,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F14",
+        "F16"
+      ]
+    },
+    {
+      "id": "E2E_T2_A4_03_BLELinkSessionQueueEvictionPreservesPartialOffsetGtZero",
+      "tier": 2,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F15",
+        "F16"
+      ]
+    },
+    {
+      "id": "E2E_T2_A4_04_BLELinkSessionStaleAttemptTokenIgnored",
+      "tier": 2,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F15",
+        "F16"
+      ]
+    },
+    {
+      "id": "E2E_T2_A4_05_CommandGuardRejectsUnauthorizedWriteBeforeTransmit",
+      "tier": 2,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F15"
+      ]
+    },
+    {
+      "id": "E2E_T2_A4_06_LocalNetworkMonitorNoHardcodedNinebotIP",
+      "tier": 2,
+      "area": "A4",
+      "channel": "B+A",
+      "features": [
+        "F17"
+      ]
+    },
+    {
+      "id": "E2E_T2_A5_01_FieldArbiterStaleObservationFallsBackAndTriggersYield",
+      "tier": 2,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F18"
+      ]
+    },
+    {
+      "id": "E2E_T2_A5_02_FieldArbiterSentinelNilDemotesToNextSource",
+      "tier": 2,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F18"
+      ]
+    },
+    {
+      "id": "E2E_T2_A5_03_VoltageEstimatorOutOfRange20VAnd120VBounds",
+      "tier": 2,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F19"
+      ]
+    },
+    {
+      "id": "E2E_T2_A5_04_VoltageEstimatorPlatformJumpReunlock",
+      "tier": 2,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F19"
+      ]
+    },
+    {
+      "id": "E2E_T2_A5_05_CalibratorRejectsNoisyOrLowSpeedSamples",
+      "tier": 2,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F24"
+      ]
+    },
+    {
+      "id": "E2E_T2_A5_06_DemoSimulatorAndPowerFXBoundaryClamping",
+      "tier": 2,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F25"
+      ]
+    },
+    {
+      "id": "E2E_T2_A6_01_AutoRideStandbyBLEIneligibleZeroTrigger",
+      "tier": 2,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F22"
+      ]
+    },
+    {
+      "id": "E2E_T2_A6_02_AutoRideArmedWashBikeSilentDiscardZeroNotifications",
+      "tier": 2,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "id": "E2E_T2_A6_03_AutoRideMotionVetoAnd3SecondPowerOffDebounce",
+      "tier": 2,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F20",
+        "F22"
+      ]
+    },
+    {
+      "id": "E2E_T2_A6_04_AutoRideGraceFreezesGPSAndDiscardsShortFragment",
+      "tier": 2,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "id": "E2E_T2_A6_05_AutoRideNoHardwareProfileManualOverride",
+      "tier": 2,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F22"
+      ]
+    },
+    {
+      "id": "E2E_T2_A6_06_DisplayWakeCoordinatorCooldownAndStaleEpoch",
+      "tier": 2,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F21"
+      ]
+    },
+    {
+      "id": "E2E_T2_A7_01_All11ThemesFixedSkeletonNilTelemetryRender",
+      "tier": 2,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F26",
+        "F27",
+        "F28"
+      ]
+    },
+    {
+      "id": "E2E_T2_A7_02_HTTPPreviewServerRejectsGETMutationsAndBadTokens403",
+      "tier": 2,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F30"
+      ]
+    },
+    {
+      "id": "E2E_T2_A7_03_HTTPPreviewServerHasActiveStreamClientsConcurrentNoDeadlock",
+      "tier": 2,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F30"
+      ]
+    },
+    {
+      "id": "E2E_T2_A7_04_DashboardFrameGateBoundaryFPS0And240",
+      "tier": 2,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F28"
+      ]
+    },
+    {
+      "id": "E2E_T2_A7_05_AmapNavigationAndWeatherMalformedJSON",
+      "tier": 2,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F29"
+      ]
+    },
+    {
+      "id": "E2E_T2_A8_01_LingboRejectsBlindGenericFFF0AllowsBoundUUID",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F31"
+      ]
+    },
+    {
+      "id": "E2E_T2_A8_02_LingboDataDropFirst2NonZeroSliceStartIndex",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F31"
+      ]
+    },
+    {
+      "id": "E2E_T2_A8_03_LingboAndNinebot10000IterationFuzzZeroCrashes",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F31",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T2_A8_04_NinebotTelemetrySessionRejects0x5CAndNoSendRawHex",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T2_A8_05_NinebotOutOfRangeSentinelsAndUnknownNUSChannel",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F8",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T2_A8_06_NinebotDisplayInvalidJPEGAndTruncatedHeartbeat",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F33"
+      ]
+    },
+    {
+      "id": "E2E_T3_01_NinebotHead_LingboCtrl_5inDisplay_MixedPercentAndVoltage_AutoRide",
+      "tier": 3,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F1",
+        "F6",
+        "F7",
+        "F18",
+        "F22",
+        "F27"
+      ]
+    },
+    {
+      "id": "E2E_T3_02_NinebotHead_LingboCtrl_7inDisplay_VoltageEstFallback_DaylightLightSync",
+      "tier": 3,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F19",
+        "F21",
+        "F28",
+        "F33"
+      ]
+    },
+    {
+      "id": "E2E_T3_03_NinebotHead_NoCtrl_4in3Display_PreferVehicle_NavHud",
+      "tier": 3,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F19",
+        "F26",
+        "F29",
+        "F33"
+      ]
+    },
+    {
+      "id": "E2E_T3_04_NoHead_LingboCtrlAlwaysPowered_NoDisplay_MotionDerived",
+      "tier": 3,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F20",
+        "F22",
+        "F31"
+      ]
+    },
+    {
+      "id": "E2E_T3_05_NoHead_NoCtrl_PhoneOnly_ManualRide_VoltageUnavailable",
+      "tier": 3,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F6",
+        "F19",
+        "F22",
+        "F23"
+      ]
+    },
+    {
+      "id": "E2E_T3_06_BrokerDualSlotContention_NinebotAndLingboSimultaneousPoll",
+      "tier": 3,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F14",
+        "F16",
+        "F31",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T3_07_FieldArbiterYieldNotifiesNinebotAutoSlowdownOnControllerTakeover",
+      "tier": 3,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F18",
+        "F21",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T3_08_DisplayWakeCoordinatorPlusNinebot0x230x71Plus5013Probe",
+      "tier": 3,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F17",
+        "F21",
+        "F32",
+        "F33"
+      ]
+    },
+    {
+      "id": "E2E_T3_09_AutoRidePowerOffGracePlusHTTPPreviewServerLiveControl",
+      "tier": 3,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F22",
+        "F23",
+        "F30"
+      ]
+    },
+    {
+      "id": "E2E_T3_10_MultiVehicleSwitchIsolation_Keychain_Waterfall_WhPerKm",
+      "tier": 3,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F7",
+        "F9",
+        "F10",
+        "F11",
+        "F18"
+      ]
+    },
+    {
+      "id": "E2E_T3_11_DemoModePlusHTTPPreviewPlus120FPSFrameGate",
+      "tier": 3,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F25",
+        "F27",
+        "F28",
+        "F30"
+      ]
+    },
+    {
+      "id": "E2E_T3_12_NinebotPairing0x5CToTelemetrySessionHandoff",
+      "tier": 3,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F10",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T3_13_WeatherRainAlertPlusTPMSAlertPlusNavHUDInRenderer",
+      "tier": 3,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F28",
+        "F29",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T3_14_CalibratorCircumferenceUpdatePropagatesToLingboAndSnapshot",
+      "tier": 3,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F18",
+        "F24",
+        "F31"
+      ]
+    },
+    {
+      "id": "E2E_T3_15_LoggerRedactionAcrossNinebotPairingLingboAndAmapNav",
+      "tier": 3,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F13",
+        "F29",
+        "F30",
+        "F31",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T3_16_CorruptHistoryRecoveryPlusProfileDeletePlusLegacyImport",
+      "tier": 3,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F8",
+        "F9",
+        "F11"
+      ]
+    },
+    {
+      "id": "E2E_T3_17_BLELinkSessionMTUChunkingPlusNinebotEnc2SerialSync",
+      "tier": 3,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F15",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T3_18_ScreenProfileSwitch5inTo7inRebuildsPixelBufferPool",
+      "tier": 3,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F26",
+        "F27",
+        "F33"
+      ]
+    },
+    {
+      "id": "E2E_T4_01_ColdStartToFirstMixedVehicleRide",
+      "tier": 4,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F31",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T4_02_GarageWalkByAndBikeWashNoFalseRecording",
+      "tier": 4,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F22",
+        "F23",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T4_03_MidRideBLEDisconnectGPSFallbackAndReconnect",
+      "tier": 4,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F14",
+        "F15",
+        "F16",
+        "F18",
+        "F20",
+        "F23"
+      ]
+    },
+    {
+      "id": "E2E_T4_04_MultiVehicleFleetDeleteRetainsHistoryAndExports",
+      "tier": 4,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F7",
+        "F9",
+        "F10",
+        "F11",
+        "F19"
+      ]
+    },
+    {
+      "id": "E2E_T4_05_LegacyUserUpgradeHistoryAndCredentialMigration",
+      "tier": 4,
+      "area": "A2",
+      "channel": "B",
+      "features": [
+        "F8",
+        "F9",
+        "F10",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T4_06_NinebotIsolated0x5CPairingWizardLifecycle",
+      "tier": 4,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F10",
+        "F13",
+        "F32"
+      ]
+    },
+    {
+      "id": "E2E_T4_07_StockNinebotWith43And7InchDisplaySwitching",
+      "tier": 4,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F17",
+        "F26",
+        "F27",
+        "F28",
+        "F29",
+        "F32",
+        "F33"
+      ]
+    },
+    {
+      "id": "E2E_T4_08_HTTPPreviewRemoteSessionAndSecurityAudit",
+      "tier": 4,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F12",
+        "F13",
+        "F25",
+        "F27",
+        "F28",
+        "F30"
+      ]
+    },
+    {
+      "id": "E2E_T4_09_AlwaysPoweredControllerAndCalibrationSession",
+      "tier": 4,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F18",
+        "F19",
+        "F20",
+        "F22",
+        "F24",
+        "F31"
+      ]
+    },
+    {
+      "id": "E2E_T4_10_FullToolchainReleaseAndCleanRoomCompliancePipeline",
+      "tier": 4,
+      "area": "A1",
+      "channel": "A+C",
+      "features": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38"
+      ]
+    },
+    {
+      "id": "E2E_T1_F39_01_DisplayOutputPortPullDrivenContractWiring",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F39"
+      ]
+    },
+    {
+      "id": "E2E_T1_F39_02_PullDrivenRenderPathTriggersSyncWithoutDeadlock",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F39"
+      ]
+    },
+    {
+      "id": "E2E_T1_F39_03_OnDemandChangedTogglesHighFreqRenderReadiness",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F39"
+      ]
+    },
+    {
+      "id": "E2E_T1_F39_04_PushDrivenRegressionPreservedAlongsidePullPath",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F39"
+      ]
+    },
+    {
+      "id": "E2E_T1_F39_05_PullDrivenScreenProfileRescalePropagation",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F39"
+      ]
+    },
+    {
+      "id": "E2E_T1_F40_01_GenericDisplayConfigDecodingAcrossAllThreeDisplays",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F40"
+      ]
+    },
+    {
+      "id": "E2E_T1_F40_02_ActivateAndReloadProfileForPhase2Displays",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F40"
+      ]
+    },
+    {
+      "id": "E2E_T1_F40_03_GeneralizedDisplayReachabilityProbeDispatch",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F40"
+      ]
+    },
+    {
+      "id": "E2E_T1_F40_04_GeneralizedStartStreamingLifecycle",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F40"
+      ]
+    },
+    {
+      "id": "E2E_T1_F40_05_GarageViewModelActiveDisplayModelNameGeneric",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F40"
+      ]
+    },
+    {
+      "id": "E2E_T1_F41_01_GeneralizedCredentialSummaryForNonNinebotSlot1",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F41"
+      ]
+    },
+    {
+      "id": "E2E_T1_F41_02_SlotPeripheralBindingsRoundTripSlot1And3And4",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F41"
+      ]
+    },
+    {
+      "id": "E2E_T1_F41_03_GeneralizedSlotScanAndMatchConfidencePartitioning",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F41"
+      ]
+    },
+    {
+      "id": "E2E_T1_F41_04_AutoParamSyncCapabilityRemainsLoggingOnly",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F41"
+      ]
+    },
+    {
+      "id": "E2E_T1_F41_05_GenericBatteryClientFirstWriteCharAndIneligiblePower",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F41"
+      ]
+    },
+    {
+      "id": "E2E_T1_F42_01_PluginRegistrySlot1OrderingAndAll11Descriptors",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T1_F42_02_PluginRegistrySlot4PickerAndMakeBatteryDriver",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T1_F42_03_VehicleBuilderSlot4BatteryPickerAndAuthorityRecompute",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T1_F42_04_GarageViewSlot4BMSScanBindAndDynamicSheetRouting",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T1_F42_05_GenericPluginConfigSheetJSONPersistence",
+      "tier": 1,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T1_F43_01_SwiftPM18LibsAnd17TestTargetsDependencyWall",
+      "tier": 1,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F43"
+      ]
+    },
+    {
+      "id": "E2E_T1_F43_02_ArchGuardAll8PluginsInNoUIModulesPass",
+      "tier": 1,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F43"
+      ]
+    },
+    {
+      "id": "E2E_T1_F43_03_GenerateProject18ProductsSyncAndZeroTeam",
+      "tier": 1,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F43"
+      ]
+    },
+    {
+      "id": "E2E_T1_F43_04_DualXcodeBuildZeroWarningsAndDebugSymbolStrip",
+      "tier": 1,
+      "area": "A1",
+      "channel": "C",
+      "features": [
+        "F43"
+      ]
+    },
+    {
+      "id": "E2E_T1_F43_05_E2EMatrixAndRunnerPhase2Sync",
+      "tier": 1,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F43"
+      ]
+    },
+    {
+      "id": "E2E_T1_F44_01_M365_55AA_TelemetryDecodeAndPowerOn",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F44"
+      ]
+    },
+    {
+      "id": "E2E_T1_F44_02_M365_5AA5_VariantDecodeAndConfigPersistence",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F44"
+      ]
+    },
+    {
+      "id": "E2E_T1_F44_03_M365_CommandGuardAllowsReadOnly0x20_0x21_0x22",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F44"
+      ]
+    },
+    {
+      "id": "E2E_T1_F44_04_M365_MatchConfidencePrefersMIScooterAndBoundID",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F44"
+      ]
+    },
+    {
+      "id": "E2E_T1_F44_05_M365_FullLifecycleWithMockBrokerAndSessionStartStop",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F44"
+      ]
+    },
+    {
+      "id": "E2E_T1_F45_01_OpenCAN_SLCANStandardAndExtendedFrames",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F45"
+      ]
+    },
+    {
+      "id": "E2E_T1_F45_02_OpenCAN_GVRETBinaryFramesAndTPMS",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F45"
+      ]
+    },
+    {
+      "id": "E2E_T1_F45_03_OpenCAN_Custom128BitUUIDAndNoCollisionWithReservedUUIDs",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F45"
+      ]
+    },
+    {
+      "id": "E2E_T1_F45_04_OpenCAN_ConfigPresetBaudAndEndiannessRoundTrip",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F45"
+      ]
+    },
+    {
+      "id": "E2E_T1_F45_05_OpenCAN_FullBrokerLifecycleAndIgnitionPowerEvidence",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F45"
+      ]
+    },
+    {
+      "id": "E2E_T1_F46_01_Zeeho_DeliveryModePullDrivenAndLocalNetworkMatch",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T1_F46_02_Zeeho_UDP10930ProbeReachabilitySuccess",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T1_F46_03_Zeeho_RSA_HUIDHandshakeAndSecretRedaction",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T1_F46_04_Zeeho_0x10ScreenProfileNegotiationEmitsCallback",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T1_F46_05_Zeeho_0x0072PullFrameRequestInvokesCallbackAndSendsFrame",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T1_F47_01_OpenCast_DefaultPort8848AndPushDrivenMode",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T1_F47_02_OpenCast_HTTPMJPEGStreamReceivesSubmittedFrames",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T1_F47_03_OpenCast_RFC6455WebSocketUpgradeAndBinaryFrames",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T1_F47_04_OpenCast_ScreenProfilePresetAndRuntimeUpdate",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T1_F47_05_OpenCast_CleanStopReleasesPortAndResetsStats",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T1_F48_01_FarDriver_0xAAFramesWithValidCRC16Decode",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T1_F48_02_FarDriver_AutoParamSyncCapabilityEmission",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T1_F48_03_FarDriver_CommandGuardAllowsReadOnlyKeepaliveOnly",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T1_F48_04_FarDriver_MatchConfidenceWhitelistAndBoundID",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T1_F48_05_FarDriver_ConfigPolePairsAndCircumferenceCalculation",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T1_F49_01_JKBMS_55AAEB90_0x02FrameDecode",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T1_F49_02_JKBMS_InitialHandshakeAndPoll0x96_0x97",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T1_F49_03_JKBMS_20ByteMTUChunkReassembly",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T1_F49_04_JKBMS_MatchConfidenceJKWhitelistAndBoundID",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T1_F49_05_JKBMS_HostedByGenericBatteryClientIneligiblePower",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T1_F50_01_ANTBMS_7EA1_CRC16FrameDecode",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T1_F50_02_ANTBMS_Legacy_AA55AAFF_140ByteFrameDecode",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T1_F50_03_ANTBMS_CharacteristicPresetsCompatibleWithFirstWriteUUID",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T1_F50_04_ANTBMS_CommandGuardAllowsReadOnly7EA1AndDBDB",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T1_F50_05_ANTBMS_MatchConfidenceANTWhitelistAndIneligiblePower",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T1_F51_01_DalyBMS_0xA5_13ByteFramesDecode0x90To0x95",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T1_F51_02_DalyBMS_0xD2_ModbusRTU0x03Decode",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T1_F51_03_DalyBMS_CommandGuardAllowsReadOnly0x90To0x98And0xD2_0x03",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T1_F51_04_DalyBMS_MatchConfidenceDalyWhitelistExcludesLingbo",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T1_F51_05_DalyBMS_PollRotationAndGenericBatteryClientIneligible",
+      "tier": 1,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T2_F39_01_PullFrameWhenNoRenderReadyOrStoppedReturnsNilSafely",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F39"
+      ]
+    },
+    {
+      "id": "E2E_T2_F39_02_ConcurrentPullFrameAndScreenProfileResizeNoDeadlock",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F39"
+      ]
+    },
+    {
+      "id": "E2E_T2_F39_03_OnDemandChangedFalseSuppressesUnnecessaryPullRenders",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F39"
+      ]
+    },
+    {
+      "id": "E2E_T2_F39_04_ArchGuardRule5ZeroDispatchQueueSyncInAppAndPackages",
+      "tier": 2,
+      "area": "A9",
+      "channel": "A",
+      "features": [
+        "F39"
+      ]
+    },
+    {
+      "id": "E2E_T2_F39_05_PullDrivenZeroWidthOrHeightProfileClampedSafely",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F39"
+      ]
+    },
+    {
+      "id": "E2E_T2_F40_01_CorruptPluginConfigJSONFallsBackToDefaultsWithoutCrash",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F40"
+      ]
+    },
+    {
+      "id": "E2E_T2_F40_02_UnknownDisplayPluginIDDegradesGracefullyToNilDisplay",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F40"
+      ]
+    },
+    {
+      "id": "E2E_T2_F40_03_StartStreamingWithoutWiFiOrInvalidTargetIPReportsNotice",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F40"
+      ]
+    },
+    {
+      "id": "E2E_T2_F40_04_ReloadInPlaceDisplayPluginSwitchTriggersCleanRebind",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F40"
+      ]
+    },
+    {
+      "id": "E2E_T2_F40_05_ZeroHardcodedNinebotDisplayPluginChecksInLifecycleMethods",
+      "tier": 2,
+      "area": "A9",
+      "channel": "A",
+      "features": [
+        "F40"
+      ]
+    },
+    {
+      "id": "E2E_T2_F41_01_CorruptSlotPeripheralBindingsJSONRecoversEmptyBindings",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F41"
+      ]
+    },
+    {
+      "id": "E2E_T2_F41_02_SecretStoreCorruptedCredentialSurfacesCorruptedNotNotConfigured",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F41"
+      ]
+    },
+    {
+      "id": "E2E_T2_F41_03_AutoParamSyncExtremeValuesNeverMutateVehicleCalibration",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F41"
+      ]
+    },
+    {
+      "id": "E2E_T2_F41_04_GenericBatteryClientEmptyWriteUUIDsSkipsWriteSafely",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F41"
+      ]
+    },
+    {
+      "id": "E2E_T2_F41_05_GenericBatteryClientDriverSpoofingIgnitionOnForcedIneligible",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F41"
+      ]
+    },
+    {
+      "id": "E2E_T2_F42_01_PluginRegistrySlot1OpenCANStrictlyLastInvariant",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T2_F42_02_PluginRegistryUnknownIDReturnsNilFactoriesAndDescriptor",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T2_F42_03_VehicleBuilderAuthorityRecomputeWithAllFourSlotsEmptyOrBMSOnly",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T2_F42_04_GarageViewMissingPluginConfigOpensGenericSheetWithDefaults",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T2_F42_05_Slot4PickerToggleNilToJKToDalyClearsStaleDriverState",
+      "tier": 2,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T2_F43_01_ArchGuardCatchesVendorIdentifiersForAll8Phase2VendorsInKernel",
+      "tier": 2,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F43"
+      ]
+    },
+    {
+      "id": "E2E_T2_F43_02_ArchGuardCatchesDataSubscriptInAll8Phase2Plugins",
+      "tier": 2,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F43"
+      ]
+    },
+    {
+      "id": "E2E_T2_F43_03_ArchGuardCatchesUIKitOrCoreBluetoothImportInPhase2Plugins",
+      "tier": 2,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F43"
+      ]
+    },
+    {
+      "id": "E2E_T2_F43_04_ArchGuardCatchesMissingPluginFromNoUIModulesAndCrossPluginImport",
+      "tier": 2,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F43"
+      ]
+    },
+    {
+      "id": "E2E_T2_F43_05_GenerateProjectDetectsMissingPhase2ProductAndTeamLeak",
+      "tier": 2,
+      "area": "A1",
+      "channel": "A",
+      "features": [
+        "F43"
+      ]
+    },
+    {
+      "id": "E2E_T2_F44_01_M365_DataDropFirstNonZeroStartIndexSliceSafety",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F44"
+      ]
+    },
+    {
+      "id": "E2E_T2_F44_02_M365_CommandGuardRejectsWritesAndMiAuthOpcodes",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F44"
+      ]
+    },
+    {
+      "id": "E2E_T2_F44_03_M365_MatchConfidenceRejectsNinebotEnc2AndUnboundGeneric6E400001",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F44"
+      ]
+    },
+    {
+      "id": "E2E_T2_F44_04_M365_BadChecksumTruncatedMTUAndSentinelSanitization",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F44"
+      ]
+    },
+    {
+      "id": "E2E_T2_F44_05_M365_10000IterationDeterministicFuzzZeroCrashes",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F44"
+      ]
+    },
+    {
+      "id": "E2E_T2_F45_01_OpenCAN_DataDropFirstNonZeroStartIndexSliceSafety",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F45"
+      ]
+    },
+    {
+      "id": "E2E_T2_F45_02_OpenCAN_DenyAllCommandGuardRejectsEveryOutboundWrite",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F45"
+      ]
+    },
+    {
+      "id": "E2E_T2_F45_03_OpenCAN_MatchConfidenceRejectsFFE0_FFF0_6E400001AndUnbound",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F45"
+      ]
+    },
+    {
+      "id": "E2E_T2_F45_04_OpenCAN_MalformedSLCAN_InvalidDLC_TruncatedGVRET_AndSentinels",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F45"
+      ]
+    },
+    {
+      "id": "E2E_T2_F45_05_OpenCAN_10000IterationDeterministicFuzzZeroCrashes",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F45"
+      ]
+    },
+    {
+      "id": "E2E_T2_F46_01_Zeeho_DataDropFirstNonZeroStartIndexSliceSafety",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T2_F46_02_Zeeho_ProbeReachabilityTimeoutAndWrongSubnetReturnsFalse",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T2_F46_03_Zeeho_Malformed0x10_0x0072_AndNilPullCallbackSafety",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T2_F46_04_Zeeho_SecretRedactionAndZeroSecretsInPluginConfigs",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T2_F46_05_Zeeho_10000IterationDeterministicFuzzZeroCrashes",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T2_F47_01_OpenCast_PortConflictDetectedWhenPort8848AlreadyBound",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T2_F47_02_OpenCast_DataDropFirstNonZeroStartIndexSliceSafety",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T2_F47_03_OpenCast_MalformedWebSocketHandshakeAndTruncatedHTTPRequests",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T2_F47_04_OpenCast_EmptyPixelBufferZeroFPSAndRapidStartStop",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T2_F47_05_OpenCast_10000IterationDeterministicFuzzZeroCrashes",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T2_F48_01_FarDriver_DataDropFirstNonZeroStartIndexSliceSafety",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T2_F48_02_FarDriver_CommandGuardRejectsParamWritesAndThrottleOverrides",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T2_F48_03_FarDriver_MatchConfidenceRejectsUnboundGenericFFE0AndBMSNames",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T2_F48_04_FarDriver_BadCRC16_GarbageResync_AndOutOfRangeSentinels",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T2_F48_05_FarDriver_10000IterationDeterministicFuzzZeroCrashes",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T2_F49_01_JKBMS_DataDropFirstNonZeroStartIndexSliceSafety",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T2_F49_02_JKBMS_CommandGuardRejectsMOSFETChargeDischargeAndBalancerWrites",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T2_F49_03_JKBMS_MatchConfidenceRejectsUnboundGenericFFE0AndFarDriverANTDaly",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T2_F49_04_JKBMS_BadSum8_Truncated300B_GarbagePrefix_AndSentinels",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T2_F49_05_JKBMS_10000IterationDeterministicFuzzZeroCrashes",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T2_F50_01_ANTBMS_DataDropFirstNonZeroStartIndexSliceSafety",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T2_F50_02_ANTBMS_CommandGuardRejectsThresholdAndFETControlWrites",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T2_F50_03_ANTBMS_MatchConfidenceRejectsUnboundGenericFFE0AndJKFarDriverDaly",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T2_F50_04_ANTBMS_BadCRC16_BadLegacySum16_MissingTrailer_AndSentinels",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T2_F50_05_ANTBMS_10000IterationDeterministicFuzzZeroCrashes",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T2_F51_01_DalyBMS_DataDropFirstNonZeroStartIndexSliceSafety",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T2_F51_02_DalyBMS_CommandGuardRejects0xD9_0xDA_0x21_0x50Writes",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T2_F51_03_DalyBMS_MatchConfidenceRejectsLingboAndUnboundGenericFFF0",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T2_F51_04_DalyBMS_BadSum8_BadModbusCRC16_ShortFrames_AndSentinels",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T2_F51_05_DalyBMS_10000IterationDeterministicFuzzZeroCrashes",
+      "tier": 2,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T3_19_M365Head_OpenCastPushDisplay8848_HTTPPreview8080_PortCoexistence",
+      "tier": 3,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F30",
+        "F44",
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T3_20_OpenCANHead_ZeehoPullDisplay_Dynamic0x10Rescale_ReactiveLayout",
+      "tier": 3,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F26",
+        "F39",
+        "F45",
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T3_21_M365Head_FarDriverCtrl_JKBMS_FieldArbiterDecoupledPercentVoltage",
+      "tier": 3,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F18",
+        "F44",
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T3_22_NoHead_FarDriverCtrl_AutoParamSync_CapabilityRouterLoggingOnly",
+      "tier": 3,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F21",
+        "F41",
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T3_23_LingboCtrl_DalyBMS_FFF0_CrossSlotLeaseIsolationAndMatchConfidence",
+      "tier": 3,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F14",
+        "F31",
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T3_24_FarDriverCtrl_JKBMS_ANTBMS_FFE0_ThreeWayCollisionIsolation",
+      "tier": 3,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F14",
+        "F48",
+        "F49",
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T3_25_NinebotHead_M365Head_6E400001_MatchConfidenceDisambiguation",
+      "tier": 3,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F32",
+        "F42",
+        "F44"
+      ]
+    },
+    {
+      "id": "E2E_T3_26_JKBMS_AlwaysOnInStandby_NeverTriggersAutoRide_FarDriverIgnitionPromotes",
+      "tier": 3,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F22",
+        "F41",
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T3_27_ANTBMS_CharacteristicPreset_GenericBatteryClient_FirstWriteUUID",
+      "tier": 3,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F20",
+        "F41",
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T3_28_DalyBMS_Disconnect_BatteryResolverVoltageFallbackFromFarDriver",
+      "tier": 3,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F19",
+        "F48",
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T3_29_ZeehoDisplay_SecretStoreHUID_LoggerRedactionAcrossAllSlots",
+      "tier": 3,
+      "area": "A3",
+      "channel": "B",
+      "features": [
+        "F10",
+        "F13",
+        "F46",
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T3_30_OpenCastPortConflict8848_HTTPPreview8080RemainsHealthy",
+      "tier": 3,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F30",
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T3_31_OpenCAN_RestrictedUARTAvoidance_Plus_DalyBMS_6E400001Blocked",
+      "tier": 3,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F14",
+        "F44",
+        "F45",
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T3_32_MultiPluginVehicleProfile_LossyPersistenceAndSlotBindingsRoundTrip",
+      "tier": 3,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F7",
+        "F8",
+        "F41",
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T3_33_OpenCAN_TPMSAlert_Plus_ZeehoPullDisplay_RendererOverlay",
+      "tier": 3,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F27",
+        "F39",
+        "F45",
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T3_34_FarDriver_SpeedCalibrator_Update_PropagatesToSnapshot",
+      "tier": 3,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F18",
+        "F24",
+        "F48"
+      ]
+    },
+    {
+      "id": "E2E_T3_35_NinebotHead_ZeehoPullDisplay_DisplayWakeCoordinatorIntegration",
+      "tier": 3,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F21",
+        "F32",
+        "F39",
+        "F40",
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T3_36_OpenCastWebSocketAndMJPEG_120FPSFrameGateThrottling",
+      "tier": 3,
+      "area": "A7",
+      "channel": "B",
+      "features": [
+        "F28",
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T3_37_ANTBMS_LegacyAA55_Plus_M365_5AA5_FieldAuthorityPreferVehicleOrBMS",
+      "tier": 3,
+      "area": "A5",
+      "channel": "B",
+      "features": [
+        "F18",
+        "F44",
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T3_38_FarDriver_FaultFlags_And_DalyBMS_Temp_TripRecorderArchive",
+      "tier": 3,
+      "area": "A6",
+      "channel": "B",
+      "features": [
+        "F9",
+        "F23",
+        "F48",
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T3_39_PluginRegistryOrdering_VehicleBuilder_AppContainerReloadInPlace",
+      "tier": 3,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F40",
+        "F41",
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T3_40_Phase2FullToolchain_ArchGuard_XcodeGen_ZeroTestableImport",
+      "tier": 3,
+      "area": "A1",
+      "channel": "B+A",
+      "features": [
+        "F1",
+        "F2",
+        "F3",
+        "F43"
+      ]
+    },
+    {
+      "id": "E2E_T4_11_XiaomiM365_FarDriver_JKBMS_OpenCastCommuteRide",
+      "tier": 4,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F30",
+        "F39",
+        "F41",
+        "F44",
+        "F47",
+        "F48",
+        "F49"
+      ]
+    },
+    {
+      "id": "E2E_T4_12_OpenCANRetrofit_ZeehoPXCPullDisplay_DynamicResizeRide",
+      "tier": 4,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F39",
+        "F40",
+        "F41",
+        "F45",
+        "F46"
+      ]
+    },
+    {
+      "id": "E2E_T4_13_CrowdedGarageBLEContention_Ninebot_M365_OpenCAN_Lingbo_FarDriver_JK_ANT_Daly",
+      "tier": 4,
+      "area": "A4",
+      "channel": "B",
+      "features": [
+        "F14",
+        "F42",
+        "F44",
+        "F45",
+        "F48",
+        "F49",
+        "F50",
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T4_14_MultiCharacteristicANTBMS_MidRideDropAndVoltageFallback",
+      "tier": 4,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F19",
+        "F41",
+        "F50"
+      ]
+    },
+    {
+      "id": "E2E_T4_15_DalyBMS_0xA5And0xD2_Plus_FarDriver_SecurityAndFuzzStressRide",
+      "tier": 4,
+      "area": "A8",
+      "channel": "B",
+      "features": [
+        "F41",
+        "F48",
+        "F51"
+      ]
+    },
+    {
+      "id": "E2E_T4_16_OpenCastPortCollisionRecoveryAndMultiVehicleFleetSwitch",
+      "tier": 4,
+      "area": "A9",
+      "channel": "B",
+      "features": [
+        "F40",
+        "F42",
+        "F47"
+      ]
+    },
+    {
+      "id": "E2E_T4_17_Phase2HostGeneralization_BuilderToGarageToDashboardE2E",
+      "tier": 4,
+      "area": "A9",
+      "channel": "B+A",
+      "features": [
+        "F39",
+        "F40",
+        "F41",
+        "F42"
+      ]
+    },
+    {
+      "id": "E2E_T4_18_Phase2FullReleaseComplianceAndCleanRoomGate",
+      "tier": 4,
+      "area": "A1",
+      "channel": "A+B+C",
+      "features": [
+        "F43",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F51"
+      ]
+    }
+  ]
+}

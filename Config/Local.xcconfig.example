@@ -1,0 +1,7 @@
+// Copy this file to Config/Local.xcconfig (gitignored) to configure local Xcode signing
+// without modifying ERideKitDashBoard.xcodeproj/project.pbxproj.
+//
+// Example Personal Team / Developer Team override:
+// DEVELOPMENT_TEAM = YOUR_TEAM_ID
+// CODE_SIGN_STYLE = Automatic
+// PRODUCT_BUNDLE_IDENTIFIER = com.yourname.eridedash

@@ -1,0 +1,4 @@
+module CKCP {
+    header "ikcp.h"
+    export *
+}

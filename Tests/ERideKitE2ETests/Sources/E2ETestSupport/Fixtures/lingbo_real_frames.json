@@ -1,0 +1,49 @@
+{
+  "source": "Tests/LingboDashBoardTests/LingboProtocolTests.swift",
+  "realFrame1Hex": "aa55266296005d000000ac141f001900190000000000920000000c43f00000002a0013001d081d08e3",
+  "realFrame1Expected": {
+    "byteCount": 41,
+    "rpm": 150,
+    "vdc": 52.92,
+    "idc": 0.62,
+    "ecuTemp": 25,
+    "motorTemp": 25,
+    "phaseSq": 93,
+    "gear": 12,
+    "faultFlags": 0,
+    "rawByte26": 12,
+    "rawByte27": 67
+  },
+  "realFrame2Hex": "aa55266204025d0000009e14790019001900000000008c0000000943b60000002a00ecff2606260642",
+  "realFrame2Expected": {
+    "byteCount": 41,
+    "rpm": 516,
+    "vdc": 52.78,
+    "idc": 2.42,
+    "ecuTemp": 25,
+    "motorTemp": 25,
+    "phaseSq": 93,
+    "gear": 9,
+    "faultFlags": 0
+  },
+  "realCoeffHex": "aa550d60ee01c01232006400110807e3",
+  "realCoeffExpected": {
+    "byteCount": 16,
+    "iBase": 494,
+    "vBaseVolts": 48.0
+  },
+  "readOnlyCommands": {
+    "0x22": {
+      "name": "queryFOCMonitor",
+      "hex": "aa5503220024"
+    },
+    "0x01": {
+      "name": "queryControllerBasic",
+      "hex": "aa5503010003"
+    },
+    "0x20": {
+      "name": "queryMotorCoeff",
+      "hex": "aa5503200022"
+    }
+  }
+}

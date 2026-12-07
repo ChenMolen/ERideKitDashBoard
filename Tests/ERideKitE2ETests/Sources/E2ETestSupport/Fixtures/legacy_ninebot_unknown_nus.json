@@ -1,0 +1,13 @@
+{
+  "adv_version": 2,
+  "auth_param": "00112233445566778899aabbccddeeff",
+  "ble_board": 4,
+  "bt_name": "N9FutureVehicle",
+  "created_at": "2026-06-01 08:30:00",
+  "ident": "TEST_IDENT_002",
+  "model": 9,
+  "nus_channel": "future_channel_v9",
+  "pwd": "0123456789abcdef0123456789abcdef",
+  "sn": "303030305445535430303032",
+  "tool": "LingboDashBoard-Enc2"
+}

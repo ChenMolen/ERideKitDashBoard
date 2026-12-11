@@ -1,0 +1,28 @@
+name: publish-ipa
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ERideDash-unsigned-ipa
+          run-id: 48775991658
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out
+
+      - name: Show files
+        run: ls -la out
+
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete yanyang-bms --yes -R "$GITHUB_REPOSITORY" || true
+          gh release create yanyang-bms "out/ERideDash-unsigned.ipa" "out/ERideDash-unsigned.ipa.sha256" -R "$GITHUB_REPOSITORY" -t "ERideDash + Yanyang BMS unsigned IPA" -n "Clean-room Yanyang/YYBMS Slot 4 plugin build."

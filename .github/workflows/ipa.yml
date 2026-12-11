@@ -1,0 +1,45 @@
+name: build-ipa
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply Yanyang patch
+        run: |
+          set -euxo pipefail
+          git apply --verbose --exclude='*build-ipa.yml' yy-yanyang.patch
+          ls Packages/ERideKit/Sources/PluginBatteryYanyang
+
+      - name: Regenerate project and run arch guard
+        run: |
+          python3 Tools/generate_project.py
+          python3 Tools/arch_guard.py
+
+      - name: Build unsigned Release app
+        run: |
+          set -o pipefail
+          xcodebuild build -project ERideKitDashBoard.xcodeproj -scheme ERideKitDashBoard -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/DD CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" | tail -n 300
+
+      - name: Package unsigned ipa
+        run: |
+          set -euo pipefail
+          APP=$(find build/DD/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' -print -quit)
+          test -n "$APP"
+          rm -rf build/ipa && mkdir -p build/ipa/Payload
+          cp -R "$APP" build/ipa/Payload/
+          (cd build/ipa && zip -qry ../ERideDash-unsigned.ipa Payload)
+          shasum -a 256 build/ERideDash-unsigned.ipa | tee build/ERideDash-unsigned.ipa.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ERideDash-unsigned-ipa
+          path: |
+            build/ERideDash-unsigned.ipa
+            build/ERideDash-unsigned.ipa.sha256
